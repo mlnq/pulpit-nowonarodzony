@@ -63,7 +63,7 @@ select{background:var(--p2);border:1px solid var(--line);border-radius:8px;min-h
 .strip h2,.scene h2{font-size:14px;margin:0 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .strip h2 small{flex:1}
 .strip h2 small{color:var(--mute);font-weight:400}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.tiles{display:block}
 .tile{position:relative;background:var(--p);border:2px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer}
 .tile.live{border-color:var(--live)}.tile.sb{border-color:var(--next)}
 .tile .th{aspect-ratio:16/9;background:#000;position:relative}
@@ -127,6 +127,14 @@ select{background:var(--p2);border:1px solid var(--line);border-radius:8px;min-h
 /* tło: czerwień = patrzysz na scenę z ekranu, błękit = przeglądasz inną */
 .main{background:linear-gradient(180deg,#0c0c0e 0%,#170b0c 100%)}
 body.away .main{background:linear-gradient(180deg,#0b0c11 0%,#0b1426 100%)}
+.mons{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+.mon.p{display:none}
+body.away .mons{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr)}
+body.away .mon.p{display:flex}
+.mon.p label{color:var(--next)}.mon.p label span:last-child{font-weight:400;color:#8fb0e8}
+.mon.p .scr{border-color:var(--next);box-shadow:0 0 0 4px #4a8cff33,0 0 28px #4a8cff40}
+body.away .mon.l .scr{border-width:2px}
+body.away .mon.l label span:last-child{display:none}
 .away-note{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:15;display:none;align-items:center;gap:10px;background:#12203d;border:1px solid var(--next);color:#dce7ff;border-radius:10px;padding:6px 8px 6px 14px;font-size:13px;box-shadow:0 8px 24px #0009;max-width:calc(100vw - 32px)}
 body.away .away-note{display:flex}
 .away-note b{color:#fff}.away-note button{min-height:32px;padding:2px 10px;background:var(--next);border-color:var(--next);color:#fff;font-weight:600;white-space:nowrap}
@@ -249,7 +257,10 @@ else{
  <div class="main">
   <nav class="list" id="list" aria-label="Sceny"></nav>
   <section class="mid">
-   <div class="mon l"><label><span>NA EKRANIE</span><span id="lname"></span></label><div class="scr" id="lmon"></div></div>
+   <div class="mons">
+    <div class="mon p"><label><span id="pname"></span><span>tylko podgląd – nie jest na ekranie</span></label><div class="scr" id="pmon"></div></div>
+    <div class="mon l"><label><span>NA EKRANIE</span><span id="lname"></span></label><div class="scr" id="lmon"></div></div>
+   </div>
    <div class="strip"><h2 id="stripH"></h2><div class="tiles" id="tiles"></div></div>
   </section>
   <section class="script">
@@ -378,6 +389,8 @@ else{
   const L=byId(liveId),li=L?sIdx(L.scene):-1,away=li>=0&&li!==view;
   document.body.classList.toggle("away",away);
   const P=li===view?L:of(SC[view].id)[0];$("#scT").innerHTML=P?media(P,false):"";
+  if(away){$("#pname").textContent=`PODGLĄD · scena ${SC[view].id} · ${P?P.name:SC[view].t}`;$("#pmon").innerHTML=P?media(P,true):"Ta scena nie ma planszy";if(P&&P.bounce){const v=$("#pmon video");if(v)bounce(v)}}
+  else if($("#pmon").innerHTML)$("#pmon").innerHTML="";
   $("#away").innerHTML=away?`<span>Przeglądasz scenę <b>${esc(SC[view].id)}</b> · na ekranie jest scena <b>${esc(L.scene)}</b></span><button id="awayB">Wróć do sceny z ekranu</button>`:"";
  }
  const all=()=>{renderList();renderTiles();renderMon();renderAway()};
