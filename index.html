@@ -47,7 +47,9 @@ select{background:var(--p2);border:1px solid var(--line);border-radius:8px;min-h
 .list h3{font-size:12px;color:var(--mute);margin:12px 6px 4px;font-weight:600}
 .si{display:grid;grid-template-columns:42px 1fr auto;gap:6px;align-items:center;width:100%;text-align:left;border:1px solid transparent;background:none;padding:6px;border-radius:8px;min-height:44px}
 .si b{font-variant-numeric:tabular-nums}.si span{font-size:13px;line-height:1.25}.si em{font-style:normal;font-size:12px;color:var(--mute)}
-.si.cur{background:var(--p2);border-color:var(--line)}.si.live b{color:var(--live)}
+.si.cur{background:#1b2f57;border-color:var(--next);box-shadow:inset 4px 0 0 var(--next)}.si.cur b,.si.cur span{color:#fff;font-weight:700}
+.si.live{box-shadow:inset 4px 0 0 var(--live)}.si.live b{color:var(--live)}.si.cur.live{box-shadow:inset 4px 0 0 var(--live)}.si.cur.live b{color:#ff8a86}
+.si.live em::before{content:"● ";color:var(--live)}
 .si.drop{border-color:var(--next);background:#16243d}
 .mid{display:flex;flex-direction:column;gap:10px;padding:10px;overflow:auto}
 .mon{display:flex;flex-direction:column;gap:4px}
@@ -165,7 +167,7 @@ function bounce(v){
    requestAnimationFrame(step)};
   requestAnimationFrame(step)});
 }
-const media=(it,live)=>!it?"":kind(it)==="video"?`<video src="${url(it)}" muted ${live?"autoplay":""} loop playsinline preload="metadata"></video>`:`<img src="${url(it)}" alt="">`;
+const media=(it,live)=>!it?"":kind(it)==="video"?`<video src="${url(it)}${live?"":"#t=0.5"}" muted ${live?"autoplay":""} loop playsinline preload="metadata"></video>`:`<img src="${url(it)}" alt="">`;
 
 /* ---------- EKRAN PROJEKTORA ---------- */
 if(isProj){
@@ -313,7 +315,7 @@ else{
  function goHit(k,close){
   if(!hits.length)return;hi=(k+hits.length)%hits.length;const h=hits[hi];
   selLine=h.line;
-  if(h.si!==view){view=h.si;const f=of(SC[view].id)[0];sbId=f&&f.id!==liveId?f.id:nextAfter(liveId);save();all()}
+  if(h.si!==view){view=h.si;save();all()}
   renderScript(true);scrollToLine(h.line);
   $("#qc").textContent=`${hi+1}/${hits.length}`;
   [...$("#qr").children].forEach(b=>b.classList&&b.classList.toggle("cur",+b.dataset.k===hi));
@@ -362,7 +364,7 @@ else{
  }
  function go(){if(sbId)goLive(sbId)}
  function back(){const p=prevBefore(liveId);if(p)goLive(p)}
- function setView(i){if(i<0||i>=SC.length)return;view=i;const f=of(SC[i].id)[0];sbId=f&&f.id!==liveId?f.id:nextAfter(liveId);renderScript();save();all()}
+ function setView(i){if(i<0||i>=SC.length)return;view=i;sbId=nextAfter(liveId);renderScript();save();all();$("#list .si.cur")?.scrollIntoView({block:"nearest"})}
  function toggleBlack(){black=!black;send({t:"black",on:black,fade});renderMon()}
 
  async function addFiles(files,sid){
@@ -482,7 +484,7 @@ else{
  const tick=()=>{const d=new Date();$("#clock").textContent=d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit",second:"2-digit"});const ok=Date.now()-lastPong<5000;const st=$("#st");st.classList.toggle("ok",ok);st.lastElementChild.textContent=bc?(ok?"Ekran połączony":"Ekran niepodłączony"):"Brak łączności okien";const kf=document.hasFocus()||(ok&&projFocus);const ks=$("#kst");ks.classList.toggle("ok",kf);ks.lastElementChild.textContent=kf?"Klawisze działają":"Kliknij pulpit, aby sterować klawiszami"};
  setInterval(()=>{send({t:"ping"});tick()},1000);tick();
 
- (async()=>{await openDB();items=await dbAll();if(liveId&&!byId(liveId))liveId=null;sbId=liveId?nextAfter(liveId):(of(SC[view].id)[0]?.id||nextAfter(null));renderScript();all();if(!items.length&&!/^https?:$/.test(location.protocol))$("#help").classList.add("open");syncSrv()})();
+ (async()=>{await openDB();items=await dbAll();if(liveId&&!byId(liveId))liveId=null;sbId=nextAfter(liveId);renderScript();all();if(!items.length&&!/^https?:$/.test(location.protocol))$("#help").classList.add("open");syncSrv()})();
 }
 }
 </script>
