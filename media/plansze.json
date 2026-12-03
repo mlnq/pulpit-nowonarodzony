@@ -1,24 +1,24 @@
 {
  "plansze": [
   {
-   "k": "0-intro",
-   "scene": "0",
-   "name": "Intro",
+   "k": "tytul",
+   "scene": "_tytul",
+   "name": "Plansza tytułowa",
    "file": "intro.png",
    "ord": 1,
    "type": "image/png",
-   "v": "6eec1cce7c"
+   "v": "9bd28fa4f8"
   },
   {
    "k": "0-poczatek",
    "scene": "0",
    "name": "Początek",
    "file": "0-poczatek.mp4",
-   "ord": 2,
+   "ord": 1,
    "type": "video/mp4",
    "sound": true,
    "loop": false,
-   "v": "d4ea3b8ec7"
+   "v": "4da02f9049"
   },
   {
    "k": "1a-swiatynia",
@@ -100,15 +100,6 @@
    "ord": 1,
    "type": "image/png",
    "v": "dfd32ba0d9"
-  },
-  {
-   "k": "p-przerwa",
-   "scene": "P",
-   "name": "Intro (przerwa)",
-   "file": "intro.png",
-   "ord": 1,
-   "type": "image/png",
-   "v": "4fa824ac45"
   },
   {
    "k": "8a-pasterze",
