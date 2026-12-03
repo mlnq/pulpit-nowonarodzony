@@ -1,0 +1,139 @@
+{
+ "plansze": [
+  {
+   "k": "1a-intro",
+   "scene": "1A",
+   "name": "Intro",
+   "file": "intro.png",
+   "ord": 1,
+   "type": "image/png",
+   "v": "af86a2b5b5"
+  },
+  {
+   "k": "1a-poczatek",
+   "scene": "1A",
+   "name": "Początek",
+   "file": "1a-poczatek.mp4",
+   "ord": 2,
+   "type": "video/mp4",
+   "v": "f0d5671b87"
+  },
+  {
+   "k": "3-otwarty-dom",
+   "scene": "3",
+   "name": "Otwarty dom",
+   "file": "3-otwarty-dom.mp4",
+   "ord": 1,
+   "type": "video/mp4",
+   "v": "33fed1e769"
+  },
+  {
+   "k": "4-elzbieta",
+   "scene": "4",
+   "name": "Elżbieta",
+   "file": "4-elzbieta.mp4",
+   "ord": 1,
+   "type": "video/mp4",
+   "v": "7ea51ebd13"
+  },
+  {
+   "k": "6a-betlejem-1",
+   "scene": "6a",
+   "name": "Betlejem 1",
+   "file": "6a-betlejem-1.mp4",
+   "ord": 1,
+   "type": "video/mp4",
+   "v": "fd511ba78d"
+  },
+  {
+   "k": "6b-betlejem-2",
+   "scene": "6b",
+   "name": "Betlejem 2",
+   "file": "6b-betlejem-2.mp4",
+   "ord": 1,
+   "type": "video/mp4",
+   "v": "d01a356efc"
+  },
+  {
+   "k": "6c-betlejem-3",
+   "scene": "6c",
+   "name": "Betlejem 3",
+   "file": "6c-betlejem-3.mp4",
+   "ord": 1,
+   "type": "video/mp4",
+   "v": "1a359eda1d"
+  },
+  {
+   "k": "7-narodzenie",
+   "scene": "7",
+   "name": "Narodzenie",
+   "file": "7-narodzenie.mp4",
+   "ord": 1,
+   "type": "video/mp4",
+   "v": "88c84e9e7d"
+  },
+  {
+   "k": "7-zakonczenie",
+   "scene": "7",
+   "name": "Zakończenie",
+   "file": "7-zakonczenie.png",
+   "ord": 2,
+   "type": "image/png",
+   "v": "b73f11328a"
+  },
+  {
+   "k": "8a-przerwa",
+   "scene": "8a",
+   "name": "Przerwa",
+   "file": "intro.png",
+   "ord": 1,
+   "type": "image/png",
+   "v": "af86a2b5b5"
+  },
+  {
+   "k": "8a-pasterze",
+   "scene": "8a",
+   "name": "Pasterze",
+   "file": "8a-pasterze.mp4",
+   "ord": 2,
+   "type": "video/mp4",
+   "v": "718f0573af"
+  },
+  {
+   "k": "8b-gloria",
+   "scene": "8b",
+   "name": "Gloria",
+   "file": "8b-gloria.mp4",
+   "ord": 1,
+   "type": "video/mp4",
+   "v": "0e2fd1471e"
+  },
+  {
+   "k": "9-4-krolowie",
+   "scene": "9.4",
+   "name": "Królowie 4",
+   "file": "9-4-krolowie.png",
+   "ord": 1,
+   "type": "image/png",
+   "v": "cc8ac7b036"
+  },
+  {
+   "k": "10-ta-gwiazda",
+   "scene": "10",
+   "name": "Ta gwiazda",
+   "file": "10-ta-gwiazda.mp4",
+   "ord": 1,
+   "type": "video/mp4",
+   "v": "5c91cf34b2"
+  },
+  {
+   "k": "13-niebezpieczna-droga",
+   "scene": "13",
+   "name": "Niebezpieczna droga",
+   "file": "13-niebezpieczna-droga.mp4",
+   "ord": 1,
+   "type": "video/mp4",
+   "v": "b5ab8d5a61"
+  }
+ ]
+}
