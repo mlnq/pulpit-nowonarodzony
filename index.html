@@ -32,7 +32,8 @@ select{background:var(--p2);border:1px solid var(--line);border-radius:8px;min-h
 .onair .now span{font-size:13px;color:#d9b9b9}
 .onair .nx{padding:6px 12px;border-left:1px solid #3a2222;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;max-width:44vw}
 .onair .nx .nth{grid-row:span 3;width:128px;aspect-ratio:16/9;background:#000;border:2px solid var(--next);border-radius:4px;position:relative;overflow:hidden}
-.onair .nx .nth img,.onair .nx .nth video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.onair .nx .nth img,.onair .nx .nth video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.6);transition:filter .2s}
+.onair .nx:hover .nth img,.onair .nx:hover .nth video{filter:none}
 .onair .nx small{font-size:11px;font-weight:700;color:var(--next)}.onair .nx b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .onair.chg .now b{animation:fl2 .9s ease-out}@keyframes fl2{0%{color:#ffd7d5}100%{color:inherit}}
 .tile .meta span.nm{cursor:text}.tile .meta input{flex:1;min-height:28px;background:var(--bg);border:1px solid var(--next);border-radius:4px;padding:0 6px;font-size:13px}

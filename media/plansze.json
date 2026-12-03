@@ -19,6 +19,15 @@
    "v": "f0d5671b87"
   },
   {
+   "k": "1a-swiatynia",
+   "scene": "1A",
+   "name": "Świątynia",
+   "file": "1a-swiatynia.mp4",
+   "ord": 3,
+   "type": "video/mp4",
+   "v": "f8252642ff"
+  },
+  {
    "k": "3-otwarty-dom",
    "scene": "3",
    "name": "Otwarty dom",
@@ -35,6 +44,15 @@
    "ord": 1,
    "type": "video/mp4",
    "v": "7ea51ebd13"
+  },
+  {
+   "k": "5-jozef",
+   "scene": "5",
+   "name": "Józef",
+   "file": "5-jozef.mp4",
+   "ord": 1,
+   "type": "video/mp4",
+   "v": "afd3bf0063"
   },
   {
    "k": "6a-betlejem-1",
