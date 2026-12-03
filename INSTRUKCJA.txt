@@ -1,0 +1,18 @@
+PULPIT – NOWONARODZONY (aplikacja PWA)
+
+Aplikację trzeba RAZ zainstalować z internetu. Potem działa bez Wi-Fi.
+
+1. Wrzuć zawartość tego folderu na darmowy hosting z adresem https, np.:
+   - Netlify Drop: https://app.netlify.com/drop – przeciągnij cały folder do okna przeglądarki
+     (załóż darmowe konto, inaczej strona zniknie po godzinie),
+   - albo GitHub Pages.
+2. Na laptopie spektaklu otwórz otrzymany adres w Chrome lub Edge.
+3. Kliknij ikonę instalacji na pasku adresu (albo menu ⋮ → „Zainstaluj aplikację”).
+4. Uruchamiaj „Pulpit” z menu Start / pulpitu Windows – otwiera się we własnym oknie, także offline.
+5. Wgraj plansze w zainstalowanej aplikacji (nie w zwykłej karcie – to osobne miejsce na dane).
+6. Przycisk „Otwórz ekran projektora” otwiera okno projektora na drugim ekranie
+   (za pierwszym razem Chrome zapyta o zgodę na zarządzanie oknami – zezwól).
+   Kliknij w okno projektora, żeby włączyć pełny ekran.
+
+Bez hostingu: plik „Pulpit Nowonarodzony.html” otwarty z dysku działa tak samo offline,
+tylko nie instaluje się jako aplikacja.
