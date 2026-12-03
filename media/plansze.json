@@ -1,31 +1,33 @@
 {
  "plansze": [
   {
-   "k": "1a-intro",
-   "scene": "1A",
+   "k": "0-intro",
+   "scene": "0",
    "name": "Intro",
    "file": "intro.png",
    "ord": 1,
    "type": "image/png",
-   "v": "af86a2b5b5"
+   "v": "6eec1cce7c"
   },
   {
-   "k": "1a-poczatek",
-   "scene": "1A",
+   "k": "0-poczatek",
+   "scene": "0",
    "name": "Początek",
-   "file": "1a-poczatek.mp4",
+   "file": "0-poczatek.mp4",
    "ord": 2,
    "type": "video/mp4",
-   "v": "f0d5671b87"
+   "sound": true,
+   "loop": false,
+   "v": "d4ea3b8ec7"
   },
   {
    "k": "1a-swiatynia",
    "scene": "1A",
    "name": "Świątynia",
    "file": "1a-swiatynia.mp4",
-   "ord": 3,
+   "ord": 1,
    "type": "video/mp4",
-   "v": "f8252642ff"
+   "v": "f2d42b849a"
   },
   {
    "k": "3-otwarty-dom",
@@ -34,7 +36,7 @@
    "file": "3-otwarty-dom.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "33fed1e769"
+   "v": "fbb8f2b315"
   },
   {
    "k": "4-elzbieta",
@@ -43,7 +45,7 @@
    "file": "4-elzbieta.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "7ea51ebd13"
+   "v": "883ed2e90a"
   },
   {
    "k": "5-jozef",
@@ -52,7 +54,7 @@
    "file": "5-jozef.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "afd3bf0063"
+   "v": "6852aa5766"
   },
   {
    "k": "6a-betlejem-1",
@@ -61,7 +63,7 @@
    "file": "6a-betlejem-1.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "fd511ba78d"
+   "v": "3fb4ba4fbf"
   },
   {
    "k": "6b-betlejem-2",
@@ -70,7 +72,7 @@
    "file": "6b-betlejem-2.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "d01a356efc"
+   "v": "e96a38d1cd"
   },
   {
    "k": "6c-betlejem-3",
@@ -79,7 +81,7 @@
    "file": "6c-betlejem-3.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "1a359eda1d"
+   "v": "ec069a8cd7"
   },
   {
    "k": "7-narodzenie",
@@ -88,7 +90,7 @@
    "file": "7-narodzenie.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "88c84e9e7d"
+   "v": "ba520df7f8"
   },
   {
    "k": "7-zakonczenie",
@@ -97,25 +99,25 @@
    "file": "7-zakonczenie.png",
    "ord": 2,
    "type": "image/png",
-   "v": "b73f11328a"
+   "v": "aba3e4cfcd"
   },
   {
-   "k": "8a-przerwa",
-   "scene": "8a",
-   "name": "Przerwa",
+   "k": "7b-przerwa",
+   "scene": "7B",
+   "name": "Intro (przerwa)",
    "file": "intro.png",
    "ord": 1,
    "type": "image/png",
-   "v": "af86a2b5b5"
+   "v": "180ad87312"
   },
   {
    "k": "8a-pasterze",
    "scene": "8a",
    "name": "Pasterze",
    "file": "8a-pasterze.mp4",
-   "ord": 2,
+   "ord": 1,
    "type": "video/mp4",
-   "v": "718f0573af"
+   "v": "34517488e0"
   },
   {
    "k": "8b-gloria",
@@ -124,7 +126,7 @@
    "file": "8b-gloria.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "0e2fd1471e"
+   "v": "553d9892a6"
   },
   {
    "k": "9-4-krolowie",
@@ -133,7 +135,7 @@
    "file": "9-4-krolowie.png",
    "ord": 1,
    "type": "image/png",
-   "v": "cc8ac7b036"
+   "v": "880ff74110"
   },
   {
    "k": "10-ta-gwiazda",
@@ -142,7 +144,7 @@
    "file": "10-ta-gwiazda.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "5c91cf34b2"
+   "v": "a517d25916"
   },
   {
    "k": "13-niebezpieczna-droga",
@@ -151,7 +153,7 @@
    "file": "13-niebezpieczna-droga.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "b5ab8d5a61"
+   "v": "e9de55716f"
   }
  ]
 }
