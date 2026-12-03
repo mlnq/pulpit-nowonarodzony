@@ -93,22 +93,22 @@
    "v": "ba520df7f8"
   },
   {
-   "k": "7-zakonczenie",
-   "scene": "7",
-   "name": "Zakończenie",
+   "k": "7b-krzyz",
+   "scene": "7B",
+   "name": "Krzyż",
    "file": "7-zakonczenie.png",
-   "ord": 2,
+   "ord": 1,
    "type": "image/png",
-   "v": "aba3e4cfcd"
+   "v": "dfd32ba0d9"
   },
   {
-   "k": "7b-przerwa",
-   "scene": "7B",
+   "k": "p-przerwa",
+   "scene": "P",
    "name": "Intro (przerwa)",
    "file": "intro.png",
    "ord": 1,
    "type": "image/png",
-   "v": "180ad87312"
+   "v": "4fa824ac45"
   },
   {
    "k": "8a-pasterze",
