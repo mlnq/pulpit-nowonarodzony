@@ -105,7 +105,17 @@ select{background:var(--p2);border:1px solid var(--line);border-radius:8px;min-h
 .qr button{display:grid;grid-template-columns:44px 1fr;gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:8px 10px;font-size:14px}
 .qr button:hover,.qr button.cur{background:var(--p2)}.qr b{color:var(--next)}.qr mark{background:#f0c060;color:#000;border-radius:2px}
 .qr p{margin:0;padding:10px;color:var(--mute);font-size:14px}
+.board{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px;cursor:default}
+.board .nm{font-weight:700;font-size:15px;cursor:text;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40%}
+.board .kd{font-size:12px;color:var(--mute)}.board .gap{flex:1}
+.board button{min-height:34px;padding:2px 10px;font-size:13px}
+.board button.send{background:var(--live);border-color:var(--live);color:#fff;font-weight:700}
+.board button.send:disabled{background:none;color:var(--live);border-color:var(--live);cursor:default}
+.board input:not([type]){min-height:34px;background:var(--bg);border:1px solid var(--next);border-radius:6px;padding:0 8px}
+.board.empty{border:1px dashed #55545f;border-radius:8px;color:var(--mute);font-size:13px}
+.board.drop,.strip.drop .board{border-color:var(--next);background:#16243d}
 .tile .bb{display:flex;align-items:center;gap:6px;padding:0 6px 6px;font-size:12px;cursor:pointer;min-height:28px}
+.board .bb{padding:0 4px;font-size:13px}
 .tile .bb input{width:16px;height:16px;margin:0;accent-color:var(--next)}
 .tile .meta button.has{background:var(--next);border-color:var(--next);color:#fff}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#fff;color:#000;padding:10px 16px;border-radius:8px;font-weight:600;max-width:min(560px,92vw);z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -138,7 +148,7 @@ body.away .away-note{display:flex}
 </head>
 <body>
 <div id="root"></div>
-<input type="file" id="file" accept="image/png,image/jpeg,image/gif,image/webp,video/mp4,video/webm" multiple hidden>
+<input type="file" id="file" accept="image/png,image/jpeg,image/gif,image/webp,video/mp4,video/webm" hidden>
 <input type="file" id="rep" accept="image/png,image/jpeg,image/gif,image/webp,video/mp4,video/webm" hidden>
 <script>
 {
@@ -254,9 +264,9 @@ else{
  <div class="away-note" id="away" role="status"></div>
  <div class="help" id="help"><div>
   <h2>Jak używać pulpitu</h2>
-  <p><b>1. Dodaj plansze.</b> Przeciągnij pliki JPG, PNG, GIF lub MP4 na scenę na liście po lewej albo na środek pulpitu, lub kliknij „+ Dodaj plansze”. Kolejność zmieniasz strzałkami na kafelku. Aby zaktualizować zdjęcie lub film planszy, kliknij <kbd>⟳</kbd> na kafelku i wybierz nowy plik – plansza zostaje w tym samym miejscu. <kbd>✕</kbd> usuwa planszę. Pliki zostają w tej przeglądarce na tym komputerze – na innym komputerze lub w innej przeglądarce trzeba je dodać ponownie. Nie czyść danych przeglądarki przed spektaklem.</p>
+  <p><b>1. Plansze.</b> Każda scena ma jedną planszę (obraz JPG, PNG, GIF albo film MP4). Dodajesz ją przyciskiem „+ Dodaj planszę” albo przeciągając plik na scenę na liście po lewej lub na środek pulpitu. „⟳ Podmień” (albo przeciągnięcie nowego pliku) zastępuje planszę, „✕ Usuń” ją usuwa. Pliki zostają w tej przeglądarce na tym komputerze – na innym komputerze lub w innej przeglądarce trzeba je dodać ponownie. Nie czyść danych przeglądarki przed spektaklem.</p>
   <p><b>2. Ekran projektora.</b> Otwórz ten sam pulpit (plik albo link) w drugim oknie przeglądarki i dopisz na końcu adresu <kbd>#ekran</kbd>, np. <kbd>…/Pulpit Nowonarodzony.html#ekran</kbd>. Działa bez internetu, gdy pulpit jest otwarty z pliku w Chrome lub Edge. Przeciągnij to okno na projektor i kliknij w nie, żeby włączyć pełny ekran. Gdy połączenie działa, u góry pulpitu zapala się zielona kropka. Przycisk „Otwórz ekran projektora” próbuje zrobić to automatycznie.</p>
-  <p><b>3. Spektakl.</b> GO wysyła na projektor planszę z niebieskiej ramki „Następna” na górnym pasku. Kliknięcie kafelka wysyła go na ekran od razu.</p>
+  <p><b>3. Spektakl.</b> GO wysyła na projektor planszę z niebieskiej ramki „Następna” na górnym pasku. „Wyślij na ekran” pod podglądem wysyła planszę oglądanej sceny od razu.</p>
   <table>
    <tr><td><kbd>Spacja</kbd> <kbd>→</kbd> <kbd>PgDn</kbd></td><td>GO – następna plansza (także pilot do prezentacji)</td></tr>
    <tr><td><kbd>←</kbd> <kbd>PgUp</kbd></td><td>poprzednia plansza</td></tr>
@@ -265,9 +275,9 @@ else{
    <tr><td><kbd>T</kbd></td><td>plansza tytułowa / powrót do bieżącej planszy (⟳ obok przycisku zmienia jej obraz)</td></tr>
    <tr><td><kbd>+</kbd> <kbd>−</kbd></td><td>wielkość tekstu scenariusza</td></tr>
   </table>
-  <p><b>4. Szukanie i plansze w tekście.</b> Wpisz fragment w pole „Szukaj w scenariuszu” (<kbd>Ctrl+F</kbd> lub <kbd>/</kbd>); polskie znaki można pominąć. <kbd>Enter</kbd> przechodzi do kolejnego wyniku, <kbd>Esc</kbd> zamyka szukanie i przywraca klawisze GO. Aby przypiąć planszę do miejsca w tekście: kliknij linię scenariusza (albo wybierz wynik szukania), potem przycisk „tekst” na kafelku. Przy tej linii pojawi się znacznik „Pl. 2”, a gdy plansza wejdzie na ekran, scenariusz sam się tam przewinie. Ponowne kliknięcie „tekst” na tej samej linii odpina planszę.</p>
+  <p><b>4. Szukanie i plansze w tekście.</b> Wpisz fragment w pole „Szukaj w scenariuszu” (<kbd>Ctrl+F</kbd> lub <kbd>/</kbd>); polskie znaki można pominąć. <kbd>Enter</kbd> przechodzi do kolejnego wyniku, <kbd>Esc</kbd> zamyka szukanie i przywraca klawisze GO. Aby przypiąć planszę do miejsca w tekście: kliknij linię scenariusza (albo wybierz wynik szukania), potem przycisk „tekst” przy planszy. Przy tej linii pojawi się znacznik „Pl. 2”, a gdy plansza wejdzie na ekran, scenariusz sam się tam przewinie. Ponowne kliknięcie „tekst” na tej samej linii odpina planszę.</p>
   <p>Klawisze działają także wtedy, gdy ostatnio kliknąłeś okno projektora. Stan widać u góry: zielona kropka „Klawisze działają”.</p>
-  <p style="color:var(--mute)">Przed spektaklem zrób próbę na docelowym komputerze i projektorze. Filmy MP4 grają w pętli bez dźwięku, chyba że zmienisz to na kafelku. Pole „tam i z powrotem” odtwarza film do przodu, potem od tyłu, w kółko. Płynnie działa z plikami ze skryptu gif2mp4.sh. Ciężkie GIF-y zamień tym skryptem na MP4.</p>
+  <p style="color:var(--mute)">Przed spektaklem zrób próbę na docelowym komputerze i projektorze. Filmy MP4 grają w pętli bez dźwięku, chyba że zmienisz to przy planszy. Pole „tam i z powrotem” odtwarza film do przodu, potem od tyłu, w kółko. Płynnie działa z plikami ze skryptu gif2mp4.sh. Ciężkie GIF-y zamień tym skryptem na MP4.</p>
   <p><b>Plansze z serwera.</b> Otwarty z internetu pulpit sam pobiera gotowe plansze do właściwych scen i zapisuje je na tym komputerze – potem działają bez internetu. Usunięta plansza z serwera nie wraca sama; przycisk poniżej przywraca wszystkie usunięte.</p>
   <button id="srvR">Przywróć plansze z serwera</button>
   <button id="helpX">Zamknij</button>
@@ -334,23 +344,23 @@ else{
   [...$("#qr").children].forEach(b=>b.classList&&b.classList.toggle("cur",+b.dataset.k===hi));
   if(close)$("#qr").classList.remove("open");
  }
- function tileH(it,i){
-  return `<div class="tile ${it.id===liveId?"live":""} ${it.id===sbId?"sb":""}" data-id="${it.id}" title="Kliknij, aby wysłać na ekran">
-   <div class="th">${media(it,false)}<span class="num">${i+1}</span><span class="ty">${kind(it)==="video"?"MP4":it.type.includes("gif")?"GIF":"OBRAZ"}</span></div>
-   <div class="meta"><span class="nm" data-a="ren" title="Kliknij, aby zmienić tytuł">${esc(it.name)}</span>
-   ${kind(it)==="video"?`<button data-a="loop" title="Pętla">${it.loop?"pętla":"raz"}</button><button data-a="snd" title="Dźwięk">${it.sound?"dźwięk":"cisza"}</button>`:""}
-   <button data-a="anc" class="${it.line!=null?"has":""}" title="${it.line!=null?esc("Miejsce w tekście: "+(LINES[sIdx(it.scene)][it.line]||"").slice(0,80)):"Przypnij do zaznaczonej linii scenariusza"}">tekst</button><button data-a="up" title="Wcześniej">◂</button><button data-a="dn" title="Później">▸</button><button data-a="rep" title="Podmień plik (zaktualizuj zdjęcie lub film)">⟳</button><button data-a="del" title="Usuń">✕</button></div>
-   ${kind(it)==="video"?`<label class="bb" title="Film gra do przodu, potem od tyłu, i tak w kółko"><input type="checkbox" data-a="bnc" ${it.bounce?"checked":""}> tam i z powrotem</label>`:""}</div>`;
- }
  function renderTiles(){
-  const s=SC[view],list=of(s.id);
-  $("#stripH").innerHTML=`Plansze sceny ${esc(s.id)} <small>${list.length?list.length+" · kliknij kafelek, aby wysłać na ekran":"brak plansz – dodaj pliki albo przeciągnij je tutaj"}</small><button class="add" id="add" title="JPG, PNG, GIF, MP4 – można też przeciągnąć pliki">+ Dodaj plansze</button>`;
-  $("#tiles").innerHTML=list.map(tileH).join("");
+  const s=SC[view],it=of(s.id)[0];
+  $("#stripH").innerHTML=`Plansza sceny ${esc(s.id)}`;
+  if(!it){$("#tiles").innerHTML=`<div class="board empty">Ta scena nie ma planszy. <button class="add" id="add">+ Dodaj planszę</button> albo przeciągnij tu plik JPG, PNG, GIF lub MP4.</div>`;return}
+  const v=kind(it)==="video",on=it.id===liveId;
+  $("#tiles").innerHTML=`<div class="tile board ${on?"live":""}" data-id="${it.id}">
+   <button class="send" data-a="live" ${on?"disabled":""}>${on?"Na ekranie":"Wyślij na ekran"}</button>
+   <span class="nm" data-a="ren" title="Kliknij, aby zmienić tytuł">${esc(it.name)}</span><span class="kd">${v?"film":it.type.includes("gif")?"GIF":"obraz"}</span>
+   <span class="gap"></span>
+   ${v?`<button data-a="loop" title="Pętla">${it.loop?"pętla":"raz"}</button><button data-a="snd" title="Dźwięk">${it.sound?"dźwięk":"cisza"}</button><label class="bb" title="Film gra do przodu, potem od tyłu, i tak w kółko"><input type="checkbox" data-a="bnc" ${it.bounce?"checked":""}> tam i z powrotem</label>`:""}
+   <button data-a="anc" class="${it.line!=null?"has":""}" title="${it.line!=null?esc("Miejsce w tekście: "+(LINES[sIdx(it.scene)][it.line]||"").slice(0,80)):"Przypnij do zaznaczonej linii scenariusza"}">tekst</button>
+   <button data-a="rep" title="Zastąp plik tej planszy innym">⟳ Podmień</button><button data-a="del" title="Usuń planszę">✕ Usuń</button></div>`;
  }
  let lastAir=null;
  function renderMon(){
   const L=byId(liveId),N=byId(sbId);
-  const pos=it=>{const l=of(it.scene);return `Scena ${it.scene} · ${SC[sIdx(it.scene)].t} · plansza ${l.indexOf(it)+1} z ${l.length}`};
+  const pos=it=>{const l=of(it.scene);return `Scena ${it.scene} · ${SC[sIdx(it.scene)].t}`};
   const oa=$("#onair");
   oa.innerHTML=`<div class="lab ${black||!L?"off":""}">${black?"WYGASZONY":L?"NA EKRANIE":"CZARNY EKRAN"}</div>
    <div class="now"><b>${L?esc(L.name):"–"}</b><span>${L?esc(pos(L))+(black?" · ekran wygaszony (B przywraca)":""):"Naciśnij GO, aby wysłać pierwszą planszę"}</span></div>
@@ -395,15 +405,13 @@ else{
  }
 
  async function addFiles(files,sid){
-  const list=[...files].filter(f=>/^(image\/(png|jpe?g|gif|webp)|video\/(mp4|webm))/.test(f.type));
-  if(!list.length)return;
-  let ord=Math.max(0,...items.filter(i=>i.scene===sid).map(i=>i.ord))+1;
-  for(const f of list.sort((a,b)=>a.name.localeCompare(b.name,"pl",{numeric:true}))){
-   const it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),scene:sid,name:f.name.replace(/\.[^.]+$/,""),type:f.type,blob:f,ord:ord++,loop:true,sound:false};
-   items.push(it);await dbPut(it);
-  }
-  if(!sbId)sbId=nextAfter(liveId);
-  all();
+  const f=[...files].find(f=>/^(image\/(png|jpe?g|gif|webp)|video\/(mp4|webm))/.test(f.type));
+  if(!f)return;
+  const old=of(sid)[0];if(old)return replaceFile(old.id,f);
+  const it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),scene:sid,name:f.name.replace(/\.[^.]+$/,""),type:f.type,blob:f,ord:1,loop:true,sound:false};
+  items.push(it);await dbPut(it);
+  sbId=nextAfter(liveId);
+  all();toast(`Dodano planszę do sceny ${sid}.`);
  }
  async function tileAct(id,a){
   const it=byId(id);if(!it)return;
@@ -420,7 +428,7 @@ else{
    if(n!=null&&n!==it.line){it.line=n;await dbPut(it);toast(`Plansza przypięta do: „${(LINES[si][n]||"").slice(0,60)}”`)}
    else if(n!=null&&n===it.line){it.line=null;await dbPut(it);toast("Odpięto planszę od tekstu.")}
    else if(it.line!=null){scrollToLine(it.line);toast("To miejsce planszy w tekście. Aby zmienić: kliknij inną linię scenariusza, potem „tekst”.")}
-   else toast("Kliknij linię w scenariuszu tej sceny (albo wyszukaj tekst), potem „tekst” na kafelku.");
+   else toast("Kliknij linię w scenariuszu tej sceny (albo wyszukaj tekst), potem „tekst” przy planszy.");
    renderScript(true);
   }
   all();
@@ -480,8 +488,7 @@ else{
  $("#helpB").onclick=()=>$("#help").classList.add("open");$("#helpX").onclick=()=>$("#help").classList.remove("open");
  $("#openP").onclick=async()=>{let f="popup,width=1280,height=720";try{if(window.getScreenDetails){const d=await getScreenDetails();const o=d.screens.find(x=>x!==d.currentScreen)||d.screens.find(x=>!x.isPrimary);if(o)f=`popup,left=${o.availLeft},top=${o.availTop},width=${o.availWidth},height=${o.availHeight}`}}catch(e){}let w=null;try{w=window.open(location.href.split("#")[0]+"#ekran","nowo-ekran",f)}catch(e){}if(!w)$("#help").classList.add("open")};
  $("#list").addEventListener("click",e=>{const b=e.target.closest(".si");if(b)setView(+b.dataset.i)});
- $("#tiles").addEventListener("click",e=>{if(e.target.closest("label")&&!e.target.matches("input"))return;const a=e.target.closest("[data-a]"),t=e.target.closest(".tile");if(a&&t)return tileAct(t.dataset.id,a.dataset.a);if(t)return goLive(t.dataset.id)});
- $("#stripH").addEventListener("click",e=>{if(e.target.closest("#add")){addTo=SC[view].id;fileIn.click()}});
+ $("#tiles").addEventListener("click",e=>{if(e.target.closest("label")&&!e.target.matches("input"))return;const a=e.target.closest("[data-a]"),t=e.target.closest(".tile");if(a&&t)return a.dataset.a==="live"?goLive(t.dataset.id):tileAct(t.dataset.id,a.dataset.a);if(e.target.closest("#add")){addTo=SC[view].id;fileIn.click()}});
  fileIn.onchange=()=>{addFiles(fileIn.files,addTo||SC[view].id);fileIn.value=""};
  $("#rep").onchange=e=>{replaceFile(repId,e.target.files[0]);e.target.value=""};
  $("#srvR").onclick=()=>{$("#help").classList.remove("open");syncSrv(true)};
@@ -491,7 +498,7 @@ else{
   el.addEventListener("drop",e=>{const t=getSid(e);if(!t)return;e.preventDefault();t.el.classList.remove("drop");addFiles(e.dataTransfer.files,t.sid)});
  }
  dz($("#list"),e=>{const b=e.target.closest(".si");return b?{el:b,sid:SC[+b.dataset.i].id}:null});
- dz($(".mid"),e=>{const a=$("#add");return a?{el:a,sid:SC[view].id}:null});
+ dz($(".mid"),()=>({el:$(".strip"),sid:SC[view].id}));
  function key(k){
   if(k===" "||k==="ArrowRight"||k==="PageDown"){go();return true}
   if(k==="ArrowLeft"||k==="PageUp"){back();return true}
