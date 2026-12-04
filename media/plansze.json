@@ -27,7 +27,16 @@
    "file": "1a-swiatynia.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "f2d42b849a"
+   "v": "4ea91b0129"
+  },
+  {
+   "k": "1b-swiatynia",
+   "scene": "1B",
+   "name": "Świątynia",
+   "file": "1a-swiatynia.mp4",
+   "ord": 1,
+   "type": "video/mp4",
+   "v": "4ea91b0129"
   },
   {
    "k": "3-otwarty-dom",
@@ -96,10 +105,10 @@
    "k": "7b-krzyz",
    "scene": "7B",
    "name": "Krzyż",
-   "file": "7-zakonczenie.png",
+   "file": "7b-krzyz.mp4",
    "ord": 1,
-   "type": "image/png",
-   "v": "dfd32ba0d9"
+   "type": "video/mp4",
+   "v": "282df3bf5b"
   },
   {
    "k": "8a-pasterze",
@@ -120,6 +129,33 @@
    "v": "553d9892a6"
   },
   {
+   "k": "9-1-krol-1",
+   "scene": "9.1",
+   "name": "Król 1",
+   "file": "9-1-krol-1.mp4",
+   "ord": 1,
+   "type": "video/mp4",
+   "v": "fc648c19fb"
+  },
+  {
+   "k": "9-2-krol-2",
+   "scene": "9.2",
+   "name": "Król 2",
+   "file": "9-2-krol-2.mp4",
+   "ord": 1,
+   "type": "video/mp4",
+   "v": "62db6de56c"
+  },
+  {
+   "k": "9-3-krol-3",
+   "scene": "9.3",
+   "name": "Król 3",
+   "file": "9-3-krol-3.mp4",
+   "ord": 1,
+   "type": "video/mp4",
+   "v": "21c79213b7"
+  },
+  {
    "k": "9-4-krolowie",
    "scene": "9.4",
    "name": "Królowie 4",
@@ -138,13 +174,49 @@
    "v": "a517d25916"
   },
   {
-   "k": "13-niebezpieczna-droga",
+   "k": "11-herod",
+   "scene": "11",
+   "name": "Herod",
+   "file": "11-herod.mp4",
+   "ord": 1,
+   "type": "video/mp4",
+   "v": "504319246c"
+  },
+  {
+   "k": "11b-pasterze-u-zlobka",
+   "scene": "11b",
+   "name": "Pasterze u żłóbka",
+   "file": "11b-pasterze-u-zlobka.mp4",
+   "ord": 1,
+   "type": "video/mp4",
+   "v": "9530ce045d"
+  },
+  {
+   "k": "12-ofiarowanie",
+   "scene": "12",
+   "name": "Ofiarowanie w Świątyni",
+   "file": "12-ofiarowanie.mp4",
+   "ord": 1,
+   "type": "video/mp4",
+   "v": "0bfbdc4028"
+  },
+  {
+   "k": "13-przed-droga",
    "scene": "13",
+   "name": "Przed niebezpieczną drogą",
+   "file": "13-przed-droga.jpg",
+   "ord": 1,
+   "type": "image/jpeg",
+   "v": "54348132b3"
+  },
+  {
+   "k": "13-niebezpieczna-droga",
+   "scene": "13b",
    "name": "Niebezpieczna droga",
    "file": "13-niebezpieczna-droga.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "e9de55716f"
+   "v": "a557b5c715"
   }
  ]
 }
