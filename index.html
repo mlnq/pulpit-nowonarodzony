@@ -58,6 +58,7 @@ select{background:var(--p2);border:1px solid var(--line);border-radius:8px;min-h
 .mon.l .scr{border-color:var(--live)}.mon.n .scr{border-color:var(--next)}
 .scr img,.scr video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .scr .blk{position:absolute;inset:0;background:#000;display:grid;place-items:center;color:#fff;font-weight:700;letter-spacing:.02em}
+.napis{display:inline-flex}.napis input{width:260px;background:var(--p2);border:1px solid var(--line);border-right:0;border-radius:8px 0 0 8px;min-height:40px;padding:0 10px}.napis button{border-radius:0 8px 8px 0}
 .tit{display:inline-flex}.tit #tit{border-radius:8px 0 0 8px}.tit #titR{border-radius:0 8px 8px 0;border-left:0;padding:6px 10px}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .strip h2,.scene h2{font-size:14px;margin:0 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -148,6 +149,9 @@ body.away .away-note{display:flex}
 .proj .lay{position:absolute;inset:0;opacity:0;transition:opacity var(--fade,.5s)}
 .proj .lay.show{opacity:1}
 .proj img,.proj video{width:100%;height:100%;object-fit:contain;display:block}
+.proj .pnap{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .4s}
+.proj .pnap.show{opacity:1}
+.proj .pnap span{max-width:90vw;padding:.3em .8em;border-radius:.3em;background:rgba(0,0,0,.65);color:#fff;font:700 7vw/1.15 "Segoe UI",system-ui,Arial;text-align:center;text-shadow:0 2px 14px #000;white-space:pre-wrap}
 .proj .wait{position:absolute;inset:0;display:grid;place-items:center;color:#666;font:500 16px "Segoe UI",system-ui,Arial;text-align:center;cursor:pointer;padding:20px}
 @media(max-width:1100px){.main{grid-template-columns:170px minmax(0,1fr) minmax(0,1fr)}.onair .nx .nth{width:96px}}
 @media(max-width:800px){body{overflow:auto}.app{height:auto}.main{grid-template-columns:1fr}.list{max-height:200px;border-right:0;border-bottom:1px solid var(--line)}.script{border-left:0}.txt{max-height:70vh}.onair{grid-template-columns:auto minmax(0,1fr)}.onair .nx{grid-column:1/-1;max-width:none;border-left:0;border-top:1px solid #3a2222}}
@@ -199,7 +203,7 @@ const media=(it,live)=>!it?"":kind(it)==="video"?`<video src="${url(it)}${live?"
 /* ---------- EKRAN PROJEKTORA ---------- */
 if(isProj){
  document.title="Ekran – Nowonarodzony";
- $("#root").innerHTML=`<div class="proj"><div class="lay" id="L0"></div><div class="lay" id="L1"></div><div class="wait" id="wait">Ekran projektora gotowy.<br>Kliknij, aby włączyć pełny ekran. Sterowanie z pulpitu.</div></div>`;
+ $("#root").innerHTML=`<div class="proj"><div class="lay" id="L0"></div><div class="lay" id="L1"></div><div class="pnap" id="pnap"><span></span></div><div class="wait" id="wait">Ekran projektora gotowy.<br>Kliknij, aby włączyć pełny ekran. Sterowanie z pulpitu.</div></div>`;
  let cur=0,black=false,lastId=null;
  const wait=$("#wait");
  wait.addEventListener("click",()=>{try{document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}});
@@ -219,7 +223,7 @@ if(isProj){
   cur=1-cur;
  }
  function setBlack(b,f){black=b;document.documentElement.style.setProperty("--fade",(f||0)+"s");const l=document.getElementById("L"+cur);l.classList.toggle("show",!b);const v=l.querySelector("video");if(v){if(b){v.dataset.hold=1;v.pause()}else{delete v.dataset.hold;if(!v._rev)v.play().catch(()=>{})}}}
- if(bc)bc.onmessage=e=>{const m=e.data;if(m.t==="show")show(m);else if(m.t==="black")setBlack(m.on,m.fade);else if(m.t==="clear"){lastId=null;document.querySelectorAll(".lay").forEach(l=>{l.classList.remove("show");l.innerHTML=""});wait.style.display=""}else if(m.t==="ping")send({t:"pong",focus:document.hasFocus()})};
+ if(bc)bc.onmessage=e=>{const m=e.data;if(m.t==="show")show(m);else if(m.t==="black")setBlack(m.on,m.fade);else if(m.t==="nap"){const n=$("#pnap");if(m.s){n.firstChild.textContent=m.s;wait.style.display="none"}n.classList.toggle("show",!!m.s)}else if(m.t==="clear"){lastId=null;document.querySelectorAll(".lay").forEach(l=>{l.classList.remove("show");l.innerHTML=""});wait.style.display=""}else if(m.t==="ping")send({t:"pong",focus:document.hasFocus()})};
  send({t:"hello"});
  setInterval(()=>send({t:"pong",focus:document.hasFocus()}),1000);
  const FW=["ArrowRight","ArrowLeft","ArrowUp","ArrowDown","PageDown","PageUp"," ","b","B","t","T","Enter","."];
@@ -231,9 +235,9 @@ if(isProj){
 else{
  let items=[],view=0,liveId=null,sbId=null,black=false,title=false,lastPong=0;
  const TITLE="srv:tytul";
- let fade=0.5,fs=18;
- try{const s=JSON.parse(localStorage.getItem("nowo-pulpit")||"{}");view=s.view||0;fade=s.fade??0.5;fs=s.fs||18;liveId=s.live||null}catch(e){}
- const save=()=>{try{localStorage.setItem("nowo-pulpit",JSON.stringify({view,fade,fs,live:liveId}))}catch(e){}};
+ let fade=0.5,fs=18,napis="",napOn=false;
+ try{const s=JSON.parse(localStorage.getItem("nowo-pulpit")||"{}");view=s.view||0;fade=s.fade??0.5;fs=s.fs||18;liveId=s.live||null;napis=s.napis||"";napOn=!!s.napOn&&!!napis}catch(e){}
+ const save=()=>{try{localStorage.setItem("nowo-pulpit",JSON.stringify({view,fade,fs,live:liveId,napis,napOn}))}catch(e){}};
  const sIdx=id=>SC.findIndex(s=>s.id===id);
  // jedna plansza na scenę: plansza z serwera ma pierwszeństwo, starsze dodane ręcznie są pomijane (także przez GO)
  const ordered=()=>items.filter(i=>sIdx(i.scene)>=0).sort((a,b)=>sIdx(a.scene)-sIdx(b.scene)||!!b.srv-!!a.srv||a.ord-b.ord).filter((x,i,o)=>!i||o[i-1].scene!==x.scene);
@@ -247,6 +251,7 @@ else{
   <button id="back" title="Strzałka w lewo">◂ Wstecz</button>
   <button id="blk" title="B">Wygaś ekran</button>
   <span class="tit"><button id="tit" title="T – pokaż planszę tytułową; ponownie: wróć do bieżącej planszy">Plansza tytułowa</button><button id="titR" title="Zmień obraz planszy tytułowej">⟳</button></span>
+  <span class="napis"><input id="napT" maxlength="120" placeholder="Napis na ekranie, np. Przerwa 20 minut" aria-label="Napis na ekranie" autocomplete="off"><button id="napB" title="Pokaż napis na ekranie projektora (Enter w polu)">Pokaż napis</button></span>
   <label class="stat" style="gap:6px">Przejście <select id="fade"><option value="0">cięcie</option><option value="0.5">0,5 s</option><option value="1">1 s</option><option value="2">2 s</option></select></label>
   <span class="stat" id="st"><i></i><span>Ekran niepodłączony</span></span>
   <span class="stat" id="kst"><i></i><span>Klawisze</span></span>
@@ -289,6 +294,7 @@ else{
   </table>
   <p><b>4. Szukanie i plansze w tekście.</b> Wpisz fragment w pole „Szukaj w scenariuszu” (<kbd>Ctrl+F</kbd> lub <kbd>/</kbd>); polskie znaki można pominąć. <kbd>Enter</kbd> przechodzi do kolejnego wyniku, <kbd>Esc</kbd> zamyka szukanie i przywraca klawisze GO. Aby przypiąć planszę do miejsca w tekście: kliknij linię scenariusza (albo wybierz wynik szukania), potem przycisk „tekst” przy planszy. Przy tej linii pojawi się znacznik „Pl. 2”, a gdy plansza wejdzie na ekran, scenariusz sam się tam przewinie. Ponowne kliknięcie „tekst” na tej samej linii odpina planszę.</p>
   <p>Klawisze działają także wtedy, gdy ostatnio kliknąłeś okno projektora. Stan widać u góry: zielona kropka „Klawisze działają”.</p>
+  <p><b>Napis na ekranie.</b> Wpisz tekst w polu „Napis na ekranie” na górze (np. „Przerwa 20 minut”) i naciśnij Enter albo „Pokaż napis”. Napis pojawia się na projektorze nad planszą, także na wygaszonym ekranie. „Ukryj napis” go zdejmuje. Tekst możesz zmieniać, gdy napis jest widoczny.</p>
   <p style="color:var(--mute)">Przed spektaklem zrób próbę na docelowym komputerze i projektorze. Filmy MP4 grają w pętli bez dźwięku, chyba że zmienisz to przy planszy. Pole „tam i z powrotem” odtwarza film do przodu, potem od tyłu, w kółko. Płynnie działa z plikami ze skryptu gif2mp4.sh. Ciężkie GIF-y zamień tym skryptem na MP4.</p>
   <p><b>Plansze z serwera.</b> Otwarty z internetu pulpit sam pobiera gotowe plansze do właściwych scen i zapisuje je na tym komputerze – potem działają bez internetu. Usunięta plansza z serwera nie wraca sama; przycisk poniżej przywraca wszystkie usunięte.</p>
   <button id="srvR">Przywróć plansze z serwera</button>
@@ -494,6 +500,13 @@ else{
  /* zdarzenia */
  $("#away").addEventListener("click",e=>{if(e.target.closest("#awayB")){const L=byId(liveId);if(L)setView(sIdx(L.scene))}});
  $("#go").onclick=go;$("#back").onclick=back;$("#blk").onclick=toggleBlack;$("#tit").onclick=toggleTitle;$("#titR").onclick=()=>{repId=TITLE;$("#rep").click()};
+ /* napis na ekranie projektora, np. „Przerwa 20 minut” – leży nad planszą, także na wygaszonym ekranie */
+ const sendNap=()=>{send({t:"nap",s:napOn?napis:""});$("#napB").textContent=napOn?"Ukryj napis":"Pokaż napis";$("#napB").classList.toggle("on",napOn)};
+ const setNap=on=>{napOn=on&&!!napis.trim();if(on&&!napOn)toast("Wpisz najpierw tekst napisu.");save();sendNap()};
+ $("#napT").value=napis;sendNap();
+ $("#napB").onclick=()=>setNap(!napOn);
+ $("#napT").addEventListener("input",e=>{napis=e.target.value;if(napOn&&!napis.trim())napOn=false;save();if(napOn)send({t:"nap",s:napis});else sendNap()});
+ $("#napT").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();setNap(true);e.target.blur()}else if(e.key==="Escape")e.target.blur()});
  $("#fade").onchange=e=>{fade=+e.target.value;save();e.target.blur()};
  $("#fm").onclick=()=>{fs=Math.max(13,fs-2);$("#txt").style.setProperty("--fs",fs+"px");save()};
  $("#fp").onclick=()=>{fs=Math.min(34,fs+2);$("#txt").style.setProperty("--fs",fs+"px");save()};
@@ -542,7 +555,7 @@ else{
  },true);
  document.addEventListener("click",e=>{const b=e.target.closest("button,input[type=checkbox]");if(b)setTimeout(()=>b.blur(),0)});
  let projFocus=false;
- if(bc)bc.onmessage=e=>{const m=e.data;if(m.t==="key"){key(m.k);return}if(m.t==="pong"||m.t==="hello"){lastPong=Date.now();projFocus=!!m.focus;if(m.t==="hello"){const L=title&&byId(TITLE)||byId(liveId);if(L)send(msg(L,{fade:0,force:true}));if(black)send({t:"black",on:true,fade:0})}}};
+ if(bc)bc.onmessage=e=>{const m=e.data;if(m.t==="key"){key(m.k);return}if(m.t==="pong"||m.t==="hello"){lastPong=Date.now();projFocus=!!m.focus;if(m.t==="hello"){const L=title&&byId(TITLE)||byId(liveId);if(L)send(msg(L,{fade:0,force:true}));if(black)send({t:"black",on:true,fade:0});if(napOn)send({t:"nap",s:napis})}}};
  const tick=()=>{const d=new Date();$("#clock").textContent=d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit",second:"2-digit"});const ok=Date.now()-lastPong<5000;const st=$("#st");st.classList.toggle("ok",ok);st.lastElementChild.textContent=bc?(ok?"Ekran połączony":"Ekran niepodłączony"):"Brak łączności okien";const kf=document.hasFocus()||(ok&&projFocus);const ks=$("#kst");ks.classList.toggle("ok",kf);ks.lastElementChild.textContent=kf?"Klawisze działają":"Kliknij pulpit, aby sterować klawiszami"};
  setInterval(()=>{send({t:"ping"});tick()},1000);tick();
 
