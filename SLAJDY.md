@@ -41,7 +41,8 @@ Nazwy slajdów jak w folderze `GIFY/`. „Scena” to numer sceny w pulpicie, �
 | 21 | 12 | AKT 2 Scena 12 Pasterze u żłóbka | `11b-pasterze-u-zlobka.mp4` | Pasterze i królowie u żłóbka, „Nowonarodzony”. Spóźniony Dziadek Pasterz. |
 | 22 | 13 | AKT 2 Scena 13 Ofiarowanie w Świątyni | `12-ofiarowanie.mp4` | Oczyszczenie Maryi: Symeon i Anna w Świątyni. |
 | 23 | 14A | Akt 2 scena 14 przed niebezpieczna droga | `13-przed-droga.png` | Anioł ostrzega Józefa we śnie: trzeba uciekać. |
-| 24 | 14B | AKT 2 Scena 14 Niebezpieczna droga | `13-niebezpieczna-droga.mp4` | Ucieczka do Egiptu, „Niebezpieczna droga”. Rzeź niewiniątek. Koniec aktu II. |
+| 24 | 14B | AKT 2 Scena 14 Niebezpieczna droga | `13-niebezpieczna-droga.mp4` | Ucieczka do Egiptu, „Niebezpieczna droga”. Rzeź niewiniątek. |
+| 25 | 15 | AKT 2 Scena 15 Krzyż | `7b-krzyz.png` | Ta sama plansza co w 7B. Trzymamy ją aż do dźwięku wojsk rzymskich. Koniec aktu II. |
 
 Uwagi:
 - 1A nie ma slajdu, Swiatynia 1 jest w 1B.
