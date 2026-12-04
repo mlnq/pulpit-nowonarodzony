@@ -235,7 +235,8 @@ else{
  try{const s=JSON.parse(localStorage.getItem("nowo-pulpit")||"{}");view=s.view||0;fade=s.fade??0.5;fs=s.fs||18;liveId=s.live||null}catch(e){}
  const save=()=>{try{localStorage.setItem("nowo-pulpit",JSON.stringify({view,fade,fs,live:liveId}))}catch(e){}};
  const sIdx=id=>SC.findIndex(s=>s.id===id);
- const ordered=()=>items.filter(i=>sIdx(i.scene)>=0).sort((a,b)=>sIdx(a.scene)-sIdx(b.scene)||a.ord-b.ord);
+ // jedna plansza na scenę: plansza z serwera ma pierwszeństwo, starsze dodane ręcznie są pomijane (także przez GO)
+ const ordered=()=>items.filter(i=>sIdx(i.scene)>=0).sort((a,b)=>sIdx(a.scene)-sIdx(b.scene)||!!b.srv-!!a.srv||a.ord-b.ord).filter((x,i,o)=>!i||o[i-1].scene!==x.scene);
  const of=sid=>ordered().filter(i=>i.scene===sid);
  const byId=id=>items.find(i=>i.id===id);
 
@@ -300,7 +301,7 @@ else{
  function renderList(){
   const liveScene=liveId&&byId(liveId)?.scene;
   let h="",a="";
-  SC.forEach((s,i)=>{if(s.a!==a){a=s.a;h+=`<h3>AKT ${a}</h3>`}const n=items.filter(x=>x.scene===s.id).length;
+  SC.forEach((s,i)=>{if(s.a!==a){a=s.a;h+=`<h3>AKT ${a}</h3>`}const n=of(s.id).length;
    h+=`<button class="si ${i===view?"cur":""} ${s.id===liveScene?"live":""}" data-i="${i}"><b>${esc(s.id)}</b><span>${esc(s.t)}</span><em>${n||""}</em></button>`});
   $("#list").innerHTML=h;
  }
