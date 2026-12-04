@@ -162,6 +162,40 @@ body.away .away-note{display:flex}
 @media(max-width:1100px){.main{grid-template-columns:170px minmax(0,1fr) minmax(0,1fr)}.onair .nx .nth{width:96px}}
 @media(max-width:800px){body{overflow:auto}.app{height:auto}.main{grid-template-columns:1fr}.list{max-height:200px;border-right:0;border-bottom:1px solid var(--line)}.script{border-left:0}.txt{max-height:70vh}.onair{grid-template-columns:auto minmax(0,1fr)}.onair .nx{grid-column:1/-1;max-width:none;border-left:0;border-top:1px solid #3a2222}}
 @media(prefers-reduced-motion:reduce){.proj .lay{transition:none}}
+/* telefon: tylko podgląd – scenariusz z JSON, wyszukiwarka, plansze scen */
+body.mob{overflow:auto;height:auto}
+.mb{max-width:760px;margin:0 auto}
+.mh{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px}
+.mhr{display:flex;gap:10px;align-items:center}.mhr b{white-space:nowrap}
+.mhr select,.ms input{flex:1;background:var(--p2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:40px}
+.ms{display:flex;gap:6px;align-items:center;margin-top:8px}
+.ms button{min-width:40px;min-height:40px;background:var(--p2);border:1px solid var(--line);border-radius:8px}
+#mN{color:var(--mute);font-size:13px;min-width:3.5em;text-align:center}
+#mL{padding:0 16px 40vh;font:17px/1.55 Georgia,Cambria,"Times New Roman",serif}
+.ma{font:700 13px "Segoe UI",system-ui,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:24px 0 0}
+.msc{scroll-margin-top:120px;padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.msc[hidden]{display:none}
+.msc h3{font:700 19px "Segoe UI",system-ui,Arial,sans-serif;margin:0 0 10px}.mno{color:var(--next);margin-right:6px}
+.mpl{position:relative;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;margin-bottom:10px}
+.mpl img,.mpl video{width:100%;height:100%;object-fit:contain;display:block}
+.mpl span{position:absolute;left:8px;bottom:6px;font:12px "Segoe UI",system-ui,Arial,sans-serif;color:#fff;background:#000a;padding:1px 6px;border-radius:4px}
+.mpl.none{display:grid;place-items:center;aspect-ratio:auto;padding:10px;background:var(--p);color:var(--mute);font:13px "Segoe UI",system-ui,Arial,sans-serif}
+.mob .sp{font:700 .82em "Segoe UI",system-ui,Arial,sans-serif;color:#fff;background:#2a2a33;padding:1px 6px;border-radius:4px}
+.mob .dd{color:#a9a7b3;font-style:italic}
+.mob .song{display:inline-block;font:700 .85em "Segoe UI",system-ui,Arial,sans-serif;color:#000;background:#f0c060;padding:1px 8px;border-radius:4px}
+.mob .hd{font:700 .9em "Segoe UI",system-ui,Arial,sans-serif;color:var(--next)}
+.md{margin:10px 0}
+.mtk{margin:8px 0;font:14px/1.45 "Segoe UI",system-ui,Arial,sans-serif;color:var(--mute)}
+.mtk .k{font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#c9c7d1;margin-right:4px}
+.kom{border-left:3px solid #f0c060;background:#f0c06014;color:#f3e2b5;padding:4px 8px;border-radius:0 6px 6px 0;font:14px/1.45 "Segoe UI",system-ui,Arial,sans-serif;margin:6px 0}
+.mtk.kom .k{color:#f0c060}
+.msg{margin:12px 0;padding:10px 12px;background:var(--p);border-radius:8px}
+.mcz{margin-top:8px}.ml{padding-left:10px}
+.mw{font:13px "Segoe UI",system-ui,Arial,sans-serif;color:var(--mute)}
+.mu{font:13px "Segoe UI",system-ui,Arial,sans-serif;color:var(--mute);font-style:italic}
+.mob mark{background:#f0c06066;color:inherit;border-radius:2px;scroll-margin-top:140px}.mob mark.cur{background:#f0c060;color:#000}
+.mm{color:var(--mute);padding:20px 0}
+.mdesk{display:block;text-align:center;color:var(--mute);font:13px "Segoe UI",system-ui,Arial,sans-serif;padding:20px}
 </style>
 </head>
 <body>
@@ -176,6 +210,8 @@ const T={on:"Na scenie",in:"Wchodzi",out:"Schodzi",voice:"Głos",act:"Akcja"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=s=>document.querySelector(s);
 const isProj=location.hash==="#ekran";
+/* telefon / mały ekran dotykowy: tylko podgląd scenariusza; #telefon wymusza, #pulpit wyłącza */
+const isMob=!isProj&&location.hash!=="#pulpit"&&(location.hash==="#telefon"||matchMedia("(max-width:760px)").matches||matchMedia("(pointer:coarse) and (max-width:1024px)").matches);
 let bc=null;try{bc=new BroadcastChannel("nowonarodzony-pulpit")}catch(e){}
 const send=m=>{try{bc&&bc.postMessage(m)}catch(e){}};
 
@@ -236,6 +272,68 @@ if(isProj){
  const FW=["ArrowRight","ArrowLeft","ArrowUp","ArrowDown","PageDown","PageUp"," ","b","B","t","T","Enter","."];
  window.addEventListener("keydown",e=>{if(FW.includes(e.key)){e.preventDefault();send({t:"key",k:e.key})}},true);
  if(!bc)wait.innerHTML="Ta przeglądarka nie pozwala połączyć okien. Użyj Chrome, Edge lub Firefox.";
+}
+
+/* ---------- TELEFON (tylko podgląd) ---------- */
+else if(isMob){
+ document.title="Scenariusz – Nowonarodzony";
+ document.body.classList.add("mob");
+ $("#root").innerHTML=`<div class="mb"><header class="mh"><div class="mhr"><b>Nowonarodzony</b><select id="mSc" aria-label="Przejdź do sceny"></select></div><div class="ms"><input id="mQ" type="search" placeholder="Szukaj w scenariuszu" autocomplete="off" enterkeyhint="search"><span id="mN"></span><button id="mP" aria-label="Poprzedni wynik">↑</button><button id="mX" aria-label="Następny wynik">↓</button></div></header><main id="mL"><p class="mm">Wczytywanie scenariusza…</p></main><a class="mdesk" href="#pulpit" id="mD">Otwórz pełny pulpit</a></div>`;
+ $("#mD").onclick=e=>{e.preventDefault();location.hash="#pulpit";location.reload()};
+ const nc=ch=>{const x=ch.toLowerCase().normalize("NFD")[0]||ch;return x==="ł"?"l":x};
+ const norm=t=>{let o="";for(let i=0;i<t.length;i++)o+=nc(t[i]);return o};
+ const KAT={swiatlo:"Światło",wizualizacja:"Wizualizacja",dzwiek:"Dźwięk",muzyka:"Muzyka",akcja:"Akcja",choreografia:"Choreografia",scenografia:"Scenografia",rekwizyt:"Rekwizyt",efekty:"Efekty",komentarz:"Komentarz"};
+ const CZ={refren:"Refren",zwrotka:"Zwrotka",bridge:"Bridge",solo:"Solo",koda:"Koda",instrumental:"Instrumental",motyw:"Motyw",przedrefren:"Przedrefren",narastanie:"Narastanie","chorał":"Chorał","dialog śpiewany":"Dialog śpiewany"};
+ let who={},secs=[];
+ const names=ids=>(ids||[]).map(i=>who[i]||i).join(", ");
+ const pl=p=>!p?`<div class="mpl none">Bez planszy</div>`:/\.mp4$/i.test(p.plik)
+  ?`<div class="mpl"><video data-src="${esc(p.plik)}" muted loop playsinline preload="none"></video><span>${esc(p.nazwa)}</span></div>`
+  :`<div class="mpl"><img src="${esc(p.plik)}" loading="lazy" alt="${esc(p.nazwa)}"><span>${esc(p.nazwa)}</span></div>`;
+ const kom=t=>t?`<p class="kom">${esc(t)}</p>`:"";
+ const part=c=>`<div class="mcz"><div class="hd">${esc((CZ[c.typ]||c.typ)+(c.nr?" "+c.nr:""))}${c.powtorzenia?` <small>${esc(c.powtorzenia)}</small>`:""}${c.wykonawcy?` <span class="mw">– ${esc(names(c.wykonawcy))}</span>`:""}</div>${kom(c.komentarz)}${c.linie?c.linie.filter(l=>l.tekst).map(l=>kom(l.komentarz)+`<div class="ml">${esc(l.tekst)}</div>`).join(""):c.typ==="instrumental"?"":`<div class="ml dd">(jak wyżej)</div>`}${c.uwagi?`<div class="ml dd">${esc(c.uwagi)}</div>`:""}</div>`;
+ const el=e=>e.postac
+  ?`<p class="md"><span class="sp">${esc(who[e.postac]||e.postac)}</span>${e.didaskalia?` <span class="dd">(${esc(e.didaskalia)})</span>`:""}${e.sposob?` <span class="dd">[${esc(e.sposob)}]</span>`:""}<br>${esc(e.tekst)}</p>`
+  :e.czesci
+  ?`<div class="msg"><span class="song">♪ ${esc(e.tytul)}</span> <span class="mw">${esc(names(e.wykonawcy))}</span>${e.uwagi?`<div class="dd">${esc(e.uwagi)}</div>`:""}${e.czesci.map(part).join("")}</div>`
+  :`<p class="mtk${e.kategoria==="komentarz"?" kom":""}"><span class="k">${esc(KAT[e.kategoria]||e.kategoria)}</span> ${esc(e.opis)}</p>`;
+ function render(S){
+  for(const o of S.obsada)who[o.id]=o.postac.split(" – ")[0].replace(/\s*\(.*\)$/,"");
+  const sc=[];for(const a of S.akty)for(const s of a.sceny)sc.push(Object.assign({akt:a.akt},s));
+  $("#mSc").innerHTML=sc.map(s=>`<option value="${esc(s.id)}">${esc(s.id)} · ${esc(s.tytul)}</option>`).join("");
+  $("#mL").innerHTML=sc.map((s,i)=>(i===0||sc[i-1].akt!==s.akt?`<h2 class="ma">Akt ${esc(s.akt)}</h2>`:"")
+   +`<section class="msc" data-id="${esc(s.id)}"><h3><span class="mno">${esc(s.id)}</span> ${esc(s.tytul)}</h3>${pl(s.plansza)}${s.uwagi?`<p class="mu">${esc(s.uwagi)}</p>`:""}`
+   +s.dialogi.concat(s.piosenki,s.technika).sort((a,b)=>a.kolejnosc-b.kolejnosc).map(el).join("")+`</section>`).join("");
+  secs=[...document.querySelectorAll(".msc")];
+  /* film gra tylko, gdy jest na ekranie; poza ekranem zwalnia pamięć telefonu */
+  const vo=new IntersectionObserver(es=>{for(const x of es){const v=x.target;if(x.isIntersecting){if(!v.getAttribute("src"))v.src=v.dataset.src;v.play().catch(()=>{})}else if(v.getAttribute("src")){v.pause();v.removeAttribute("src");v.load()}}},{threshold:.25});
+  document.querySelectorAll(".mpl video").forEach(v=>vo.observe(v));
+  /* wybór sceny podąża za przewijaniem */
+  const so=new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting)$("#mSc").value=x.target.dataset.id},{rootMargin:"-130px 0px -60% 0px"});
+  secs.forEach(s=>so.observe(s));
+  $("#mSc").onchange=e=>{const s=secs.find(x=>x.dataset.id===e.target.value);if(s){s.hidden=false;s.scrollIntoView()}};
+ }
+ /* szukanie bez polskich znaków: norm() zamienia znak na znak, więc pozycje w tekście się zgadzają */
+ let hits=[],cur=-1,qt=null;
+ function go(k){if(!hits.length)return;if(cur>=0)hits[cur].classList.remove("cur");cur=(k+hits.length)%hits.length;hits[cur].classList.add("cur");hits[cur].scrollIntoView({block:"center"});$("#mN").textContent=`${cur+1}/${hits.length}`}
+ function search(q){
+  for(const m of $("#mL").querySelectorAll("mark"))m.replaceWith(m.textContent);$("#mL").normalize();
+  hits=[];cur=-1;const n=norm(q.trim());secs.forEach(s=>s.hidden=false);
+  if(n.length<2){$("#mN").textContent="";return}
+  for(const s of secs){
+   const w=document.createTreeWalker(s,NodeFilter.SHOW_TEXT),nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+   let any=false;
+   for(const t of nodes){const d=norm(t.data),pos=[];let i=d.indexOf(n);while(i>=0){pos.push(i);i=d.indexOf(n,i+n.length)}
+    for(let k=pos.length-1;k>=0;k--){const a=t.splitText(pos[k]);a.splitText(n.length);const m=document.createElement("mark");m.textContent=a.data;a.replaceWith(m);any=true}}
+   s.hidden=!any;
+  }
+  hits=[...$("#mL").querySelectorAll("mark")];
+  if(hits.length)go(0);else $("#mN").textContent="brak";
+ }
+ $("#mQ").oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>search(e.target.value),200)};
+ $("#mQ").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.target.blur();go(cur+1)}};
+ $("#mX").onclick=()=>go(cur+1);$("#mP").onclick=()=>go(cur-1);
+ fetch("scenariusz/scenariusz.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(render)
+  .catch(e=>{console.warn("Scenariusz nie wczytał się:",e);$("#mL").innerHTML=`<p class="mm">Nie udało się wczytać scenariusza${location.protocol==="file:"?" – otwórz pulpit z linku (https), nie z pliku":" – sprawdź internet i odśwież stronę"}.</p>`});
 }
 
 /* ---------- PULPIT ---------- */
