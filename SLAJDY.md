@@ -40,7 +40,7 @@ Nazwy slajdów jak w folderze `GIFY/`. „Scena” to numer sceny w pulpicie, �
 | 20 | 11 | AKT 2 Scena 11 Herod | `11-herod.mp4` | Królowie na dworze Heroda, „Moja władza”. |
 | 21 | 12 | AKT 2 Scena 12 Pasterze u żłóbka | `11b-pasterze-u-zlobka.mp4` | Pasterze i królowie u żłóbka, „Nowonarodzony”. Spóźniony Dziadek Pasterz. |
 | 22 | 13 | AKT 2 Scena 13 Ofiarowanie w Świątyni | `12-ofiarowanie.mp4` | Oczyszczenie Maryi: Symeon i Anna w Świątyni. |
-| 23 | 14A | Akt 2 scena 14 przed niebezpieczna droga | `13-przed-droga.jpg` | Anioł ostrzega Józefa we śnie: trzeba uciekać. |
+| 23 | 14A | Akt 2 scena 14 przed niebezpieczna droga | `13-przed-droga.png` | Anioł ostrzega Józefa we śnie: trzeba uciekać. |
 | 24 | 14B | AKT 2 Scena 14 Niebezpieczna droga | `13-niebezpieczna-droga.mp4` | Ucieczka do Egiptu, „Niebezpieczna droga”. Rzeź niewiniątek. Koniec aktu II. |
 
 Uwagi:

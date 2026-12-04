@@ -171,7 +171,7 @@
    "file": "9-4-krolowie.png",
    "ord": 1,
    "type": "image/png",
-   "v": "880ff74110"
+   "v": "943e7e74a7"
   },
   {
    "k": "10-ta-gwiazda",
@@ -213,10 +213,10 @@
    "k": "13-przed-droga",
    "scene": "14A",
    "name": "Akt 2 scena 14 przed niebezpieczna droga",
-   "file": "13-przed-droga.jpg",
+   "file": "13-przed-droga.png",
    "ord": 1,
-   "type": "image/jpeg",
-   "v": "54348132b3"
+   "type": "image/png",
+   "v": "3e79a38632"
   },
   {
    "k": "13-niebezpieczna-droga",
