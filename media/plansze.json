@@ -12,7 +12,7 @@
   {
    "k": "0-poczatek",
    "scene": "0",
-   "name": "Początek",
+   "name": "AKT 1 Początek",
    "file": "0-poczatek.mp4",
    "ord": 1,
    "type": "video/mp4",
@@ -23,17 +23,26 @@
   {
    "k": "1a-swiatynia",
    "scene": "1A",
-   "name": "Świątynia",
+   "name": "AKT 1 Scena 1 Swiatynia 1",
    "file": "1a-swiatynia.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "4ea91b0129"
+   "v": "f65b4fe0fd"
   },
   {
    "k": "1b-swiatynia",
    "scene": "1B",
-   "name": "Świątynia",
+   "name": "AKT 1 Scena 1 Swiatynia 1",
    "file": "1a-swiatynia.mp4",
+   "ord": 1,
+   "type": "video/mp4",
+   "v": "f65b4fe0fd"
+  },
+  {
+   "k": "2-zwiastowanie",
+   "scene": "2",
+   "name": "AKT 1 Scena 1 Swiatynia 2",
+   "file": "2-zwiastowanie.mp4",
    "ord": 1,
    "type": "video/mp4",
    "v": "4ea91b0129"
@@ -41,7 +50,7 @@
   {
    "k": "3-otwarty-dom",
    "scene": "3",
-   "name": "Otwarty dom",
+   "name": "AKT 1 Scena 3 Otwarty dom",
    "file": "3-otwarty-dom.mp4",
    "ord": 1,
    "type": "video/mp4",
@@ -50,7 +59,7 @@
   {
    "k": "4-elzbieta",
    "scene": "4",
-   "name": "Elżbieta",
+   "name": "AKT 1 Scena 4",
    "file": "4-elzbieta.mp4",
    "ord": 1,
    "type": "video/mp4",
@@ -59,7 +68,7 @@
   {
    "k": "5-jozef",
    "scene": "5",
-   "name": "Józef",
+   "name": "AKT 1 Scena 5",
    "file": "5-jozef.mp4",
    "ord": 1,
    "type": "video/mp4",
@@ -68,7 +77,7 @@
   {
    "k": "6a-betlejem-1",
    "scene": "6a",
-   "name": "Betlejem 1",
+   "name": "AKT 1 Scena 6 Betlejem 1",
    "file": "6a-betlejem-1.mp4",
    "ord": 1,
    "type": "video/mp4",
@@ -77,7 +86,7 @@
   {
    "k": "6b-betlejem-2",
    "scene": "6b",
-   "name": "Betlejem 2",
+   "name": "AKT 1 Scena 6 Betlejem 2",
    "file": "6b-betlejem-2.mp4",
    "ord": 1,
    "type": "video/mp4",
@@ -86,7 +95,7 @@
   {
    "k": "6c-betlejem-3",
    "scene": "6c",
-   "name": "Betlejem 3",
+   "name": "AKT 1 Scena 6 Betlejem 3",
    "file": "6c-betlejem-3.mp4",
    "ord": 1,
    "type": "video/mp4",
@@ -95,7 +104,7 @@
   {
    "k": "7-narodzenie",
    "scene": "7",
-   "name": "Narodzenie",
+   "name": "AKT 1 Scena 7 Narodzenie",
    "file": "7-narodzenie.mp4",
    "ord": 1,
    "type": "video/mp4",
@@ -104,7 +113,7 @@
   {
    "k": "7b-krzyz",
    "scene": "7B",
-   "name": "Krzyż",
+   "name": "AKT 1 Scena 7 Zakończenie",
    "file": "7b-krzyz.mp4",
    "ord": 1,
    "type": "video/mp4",
@@ -112,8 +121,8 @@
   },
   {
    "k": "8a-pasterze",
-   "scene": "8a",
-   "name": "Pasterze",
+   "scene": "8",
+   "name": "AKT 2 Scena 8 Pasterze",
    "file": "8a-pasterze.mp4",
    "ord": 1,
    "type": "video/mp4",
@@ -121,8 +130,8 @@
   },
   {
    "k": "8b-gloria",
-   "scene": "8b",
-   "name": "Gloria",
+   "scene": "9",
+   "name": "AKT 2 Scena 9 Gloria",
    "file": "8b-gloria.mp4",
    "ord": 1,
    "type": "video/mp4",
@@ -131,7 +140,7 @@
   {
    "k": "9-1-krol-1",
    "scene": "9.1",
-   "name": "Król 1",
+   "name": "AKT 2 Scena 9 Król 1",
    "file": "9-1-krol-1.mp4",
    "ord": 1,
    "type": "video/mp4",
@@ -140,7 +149,7 @@
   {
    "k": "9-2-krol-2",
    "scene": "9.2",
-   "name": "Król 2",
+   "name": "AKT 2 Scena 9 Król 2",
    "file": "9-2-krol-2.mp4",
    "ord": 1,
    "type": "video/mp4",
@@ -149,7 +158,7 @@
   {
    "k": "9-3-krol-3",
    "scene": "9.3",
-   "name": "Król 3",
+   "name": "AKT 2 Scena 9 Król 3",
    "file": "9-3-krol-3.mp4",
    "ord": 1,
    "type": "video/mp4",
@@ -158,7 +167,7 @@
   {
    "k": "9-4-krolowie",
    "scene": "9.4",
-   "name": "Królowie 4",
+   "name": "AKT 2 Scena 9 Królowie 4",
    "file": "9-4-krolowie.png",
    "ord": 1,
    "type": "image/png",
@@ -167,7 +176,7 @@
   {
    "k": "10-ta-gwiazda",
    "scene": "10",
-   "name": "Ta gwiazda",
+   "name": "AKT 2 Scena 10 Ta gwiazda",
    "file": "10-ta-gwiazda.mp4",
    "ord": 1,
    "type": "video/mp4",
@@ -176,7 +185,7 @@
   {
    "k": "11-herod",
    "scene": "11",
-   "name": "Herod",
+   "name": "AKT 2 Scena 11 Herod",
    "file": "11-herod.mp4",
    "ord": 1,
    "type": "video/mp4",
@@ -184,8 +193,8 @@
   },
   {
    "k": "11b-pasterze-u-zlobka",
-   "scene": "11b",
-   "name": "Pasterze u żłóbka",
+   "scene": "12",
+   "name": "AKT 2 Scena 12 Pasterze u żłóbka",
    "file": "11b-pasterze-u-zlobka.mp4",
    "ord": 1,
    "type": "video/mp4",
@@ -193,8 +202,8 @@
   },
   {
    "k": "12-ofiarowanie",
-   "scene": "12",
-   "name": "Ofiarowanie w Świątyni",
+   "scene": "13",
+   "name": "AKT 2 Scena 13 Ofiarowanie w Świątyni",
    "file": "12-ofiarowanie.mp4",
    "ord": 1,
    "type": "video/mp4",
@@ -202,8 +211,8 @@
   },
   {
    "k": "13-przed-droga",
-   "scene": "13",
-   "name": "Przed niebezpieczną drogą",
+   "scene": "14A",
+   "name": "Akt 2 scena 14 przed niebezpieczna droga",
    "file": "13-przed-droga.jpg",
    "ord": 1,
    "type": "image/jpeg",
@@ -211,8 +220,8 @@
   },
   {
    "k": "13-niebezpieczna-droga",
-   "scene": "13b",
-   "name": "Niebezpieczna droga",
+   "scene": "14B",
+   "name": "AKT 2 Scena 14 Niebezpieczna droga",
    "file": "13-niebezpieczna-droga.mp4",
    "ord": 1,
    "type": "video/mp4",
