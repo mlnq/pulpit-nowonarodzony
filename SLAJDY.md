@@ -24,7 +24,7 @@ Nazwy slajdów jak w folderze `GIFY/`. „Scena” to numer sceny w pulpicie, �
 | 9 | 6b_2 | AKT 1 Scena 6 Betlejem 3 | `6c-betlejem-3.mp4` | Modlitwa Józefa na ulicy miasta: „Co ja powiem mej Marii?”. Wraca do Marii. |
 | 10 | 6c | AKT 1 Scena 6 Betlejem 2 (powielony) | `6b-betlejem-2.mp4` | Duet Marii i Józefa „Wierzę Ci, ufam Ci”. |
 | 11 | 7 | AKT 1 Scena 7 Narodzenie | `7-narodzenie.mp4` | Narodzenie Jezusa, aniołowie, „Niepojęty Bóg”. |
-| 12 | 7B | AKT 1 Scena 7 Zakończenie | `7b-krzyz.mp4` | Krzyż w ciemności: Bóg przyszedł, by oddać za nas życie. Koniec aktu I. |
+| 12 | 7B | AKT 1 Scena 7 Zakończenie | `7b-krzyz.png` | Krzyż w ciemności: Bóg przyszedł, by oddać za nas życie. Koniec aktu I. |
 
 ## Akt II
 
