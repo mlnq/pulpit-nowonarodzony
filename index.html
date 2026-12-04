@@ -184,7 +184,8 @@ let db=null,mem=[];
 function openDB(){return new Promise(r=>{try{const q=indexedDB.open("nowo-plansze",1);q.onupgradeneeded=()=>q.result.createObjectStore("m",{keyPath:"id"});q.onsuccess=()=>{db=q.result;r()};q.onerror=()=>r()}catch(e){r()}})}
 function tx(mode){return db.transaction("m",mode).objectStore("m")}
 function dbAll(){return new Promise(r=>{if(!db)return r(mem.slice());try{const q=tx("readonly").getAll();q.onsuccess=()=>r(q.result);q.onerror=()=>r(mem.slice())}catch(e){r(mem.slice())}})}
-function dbPut(x){return new Promise(r=>{mem=mem.filter(m=>m.id!==x.id).concat(x);if(!db)return r();try{const q=tx("readwrite").put(x);q.onsuccess=q.onerror=()=>r()}catch(e){r()}})}
+/* true = zapisane na dysku, false = tylko w pamięci (do zamknięcia okna) */
+function dbPut(x){return new Promise(r=>{mem=mem.filter(m=>m.id!==x.id).concat(x);if(!db)return r(false);try{const q=tx("readwrite").put(x);q.onsuccess=()=>r(true);q.onerror=e=>{console.warn("Zapis planszy nie powiódł się:",x.id,q.error);e.preventDefault();r(false)}}catch(e){console.warn("Zapis planszy nie powiódł się:",x.id,e);r(false)}})}
 function dbDel(id){return new Promise(r=>{mem=mem.filter(m=>m.id!==id);if(!db)return r();try{const q=tx("readwrite").delete(id);q.onsuccess=q.onerror=()=>r()}catch(e){r()}})}
 
 const urls=new Map();
@@ -349,7 +350,8 @@ else{
   box.style.setProperty("--fs",fs+"px");box.scrollTop=keep?top:0;
  }
  function scrollToLine(n){const box=$("#txt"),el=$(`#txt .ln[data-n="${n}"]`);if(!el)return;const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;box.scrollTo({top:Math.max(0,el.offsetTop-box.clientHeight/3),behavior:rm?"auto":"smooth"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}
- let tt=null;function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),3200)}
+ /* ms: czas widoczności, 0 = zostaje do następnego komunikatu */
+ let tt=null;function toast(t,ms){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);if(ms!==0)tt=setTimeout(()=>e.classList.remove("on"),ms||3200)}
  function search(){
   const raw=$("#q").value.trim();qn=norm(raw);hits=[];hi=-1;
   if(qn.length>=2)NORM.forEach((ls,si)=>ls.forEach((t,line)=>{let at=t.indexOf(qn);while(at>=0){hits.push({si,line,at,len:qn.length});at=t.indexOf(qn,at+1)}}));
@@ -480,8 +482,11 @@ else{
  }
  let syncing=false;
  async function syncSrv(restore){
-  if(syncing||!/^https?:$/.test(location.protocol))return;
-  let lst;try{const r=await fetch("media/plansze.json",{cache:"no-store"});if(!r.ok)return;lst=(await r.json()).plansze}catch(e){return}
+  if(syncing)return;
+  if(!/^https?:$/.test(location.protocol)){if(restore)toast("Plansze z serwera pobierają się tylko w pulpicie otwartym z linku (https), nie z pliku na dysku.",8000);return}
+  /* trwałe miejsce na plansze – bez tego przeglądarka może je usunąć, gdy brakuje miejsca na dysku */
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
+  let lst;try{const r=await fetch("media/plansze.json",{cache:"no-store"});if(!r.ok){toast(`Nie udało się pobrać listy plansz z serwera (błąd ${r.status}). Odśwież stronę.`,8000);return}lst=(await r.json()).plansze}catch(e){console.warn("Lista plansz nie pobrała się:",e);toast("Nie udało się pobrać listy plansz z serwera – sprawdź internet i odśwież stronę.",8000);return}
   if(restore)delSet([]);
   const keys=lst.map(p=>p.k);
   for(const it of items.filter(i=>i.srv&&!i.custom&&!keys.includes(i.srv))){items=items.filter(i=>i!==it);await dbDel(it.id);if(liveId===it.id)liveId=null}
@@ -489,17 +494,32 @@ else{
   const gone=delGet(),todo=lst.filter(p=>{const it=byId("srv:"+p.k);return !gone.includes(p.k)&&(!it||(!it.custom&&it.ver!==p.v))});
   sbId=nextAfter(liveId);all();
   if(!todo.length){if(restore)toast("Wszystkie plansze z serwera są już na miejscu.");return}
-  syncing=true;let n=0,ok=0;
+  syncing=true;let n=0,ok=0,onlyMem=0;const bad=[],mb=x=>Math.round(x/1048576);
+  try{
   for(const p of todo){
-   toast(`Pobieranie plansz z serwera: ${++n} z ${todo.length}…`);
-   let b;try{const r=await fetch("media/"+encodeURIComponent(p.file),{cache:"no-store"});if(!r.ok)continue;b=await r.blob()}catch(e){continue}
+   /* postęp widoczny przez cały czas pobierania – duże filmy przy wolnym łączu idą po kilka minut */
+   const head=`Pobieranie plansz z serwera: ${++n} z ${todo.length} („${p.name}”)`;toast(head+"…",0);
+   let b,why="brak połączenia";
+   try{
+    const r=await fetch("media/"+encodeURIComponent(p.file),{cache:"no-store"});
+    if(!r.ok){why="błąd serwera "+r.status;throw new Error(why)}
+    const tot=+r.headers.get("content-length")||0;
+    if(r.body&&r.body.getReader){
+     const rd=r.body.getReader(),parts=[];let got=0,t0=0;
+     for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;const now=Date.now();if(now-t0>300){t0=now;toast(`${head}: ${mb(got)}${tot?" z "+mb(tot):""} MB…`,0)}}
+     b=new Blob(parts,{type:p.type});
+    }else b=await r.blob();
+   }catch(e){console.warn("Plansza nie pobrała się:",p.file,e);bad.push(`„${p.name}” (${why})`);continue}
    const id="srv:"+p.k,old=byId(id),it=old||{id,srv:p.k,scene:p.scene,name:p.name,nm:p.name,ord:p.ord,loop:true,sound:false};
    Object.assign(it,{blob:b,type:p.type,ver:p.v,scene:p.scene,ord:p.ord,loop:p.loop!==false,sound:!!p.sound});if(urls.has(id)){URL.revokeObjectURL(urls.get(id));urls.delete(id)}
-   if(!old)items.push(it);await dbPut(it);ok++;
+   if(!old)items.push(it);if(!await dbPut(it))onlyMem++;ok++;
    if(!sbId)sbId=nextAfter(liveId);all();
   }
-  syncing=false;
-  toast(ok===todo.length?`Pobrano ${ok} plansz z serwera. Działają też bez internetu.`:`Pobrano ${ok} z ${todo.length} plansz. Reszta pobierze się przy następnym otwarciu z internetem.`);
+  }finally{syncing=false}
+  let m=ok===todo.length?`Pobrano ${ok} plansz z serwera.`:`Pobrano ${ok} z ${todo.length} plansz. Nie pobrały się: ${bad.join(", ")}. Spróbuj ponownie przyciskiem „Przywróć plansze z serwera” w pomocy (?) albo odśwież stronę.`;
+  if(onlyMem)m+=` Uwaga: ${onlyMem} plansz nie zapisało się w pamięci przeglądarki (za mało miejsca na dysku?) – działają tylko do zamknięcia okna.`;
+  else if(ok===todo.length)m+=" Działają też bez internetu.";
+  toast(m,bad.length||onlyMem?0:8000);
  }
  let pendingDel=null;
  function confirmDel(it){if(pendingDel===it.id){pendingDel=null;return true}pendingDel=it.id;const b=document.querySelector(`.tile[data-id="${it.id}"] [data-a=del]`);if(b){b.textContent="Usunąć?";b.style.background="var(--live)"}setTimeout(()=>{if(pendingDel===it.id){pendingDel=null;renderTiles()}},2500);return false}
