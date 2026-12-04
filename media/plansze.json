@@ -84,13 +84,22 @@
    "v": "e96a38d1cd"
   },
   {
-   "k": "6c-betlejem-3",
-   "scene": "6c",
+   "k": "6b2-betlejem-3",
+   "scene": "6b_2",
    "name": "AKT 1 Scena 6 Betlejem 3",
    "file": "6c-betlejem-3.mp4",
    "ord": 1,
    "type": "video/mp4",
    "v": "ec069a8cd7"
+  },
+  {
+   "k": "6c-betlejem-2",
+   "scene": "6c",
+   "name": "AKT 1 Scena 6 Betlejem 2",
+   "file": "6b-betlejem-2.mp4",
+   "ord": 1,
+   "type": "video/mp4",
+   "v": "e96a38d1cd"
   },
   {
    "k": "7-narodzenie",
