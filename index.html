@@ -217,12 +217,28 @@ const send=m=>{try{bc&&bc.postMessage(m)}catch(e){}};
 
 /* ---------- baza plansz (IndexedDB, z zapasem w pamięci) ---------- */
 let db=null,mem=[];
-function openDB(){return new Promise(r=>{try{const q=indexedDB.open("nowo-plansze",1);q.onupgradeneeded=()=>q.result.createObjectStore("m",{keyPath:"id"});q.onsuccess=()=>{db=q.result;r()};q.onerror=()=>r()}catch(e){r()}})}
-function tx(mode){return db.transaction("m",mode).objectStore("m")}
+function openDB(){return new Promise(r=>{try{const q=indexedDB.open("nowo-plansze",2);q.onupgradeneeded=()=>{const d=q.result;if(!d.objectStoreNames.contains("m"))d.createObjectStore("m",{keyPath:"id"});if(!d.objectStoreNames.contains("p"))d.createObjectStore("p",{keyPath:"id"})};q.onsuccess=()=>{db=q.result;r()};q.onerror=()=>r()}catch(e){r()}})}
+function tx(mode,st){return db.transaction(st||"m",mode).objectStore(st||"m")}
 function dbAll(){return new Promise(r=>{if(!db)return r(mem.slice());try{const q=tx("readonly").getAll();q.onsuccess=()=>r(q.result);q.onerror=()=>r(mem.slice())}catch(e){r(mem.slice())}})}
 /* true = zapisane na dysku, false = tylko w pamięci (do zamknięcia okna) */
 function dbPut(x){return new Promise(r=>{mem=mem.filter(m=>m.id!==x.id).concat(x);if(!db)return r(false);try{const q=tx("readwrite").put(x);q.onsuccess=()=>r(true);q.onerror=e=>{console.warn("Zapis planszy nie powiódł się:",x.id,q.error);e.preventDefault();r(false)}}catch(e){console.warn("Zapis planszy nie powiódł się:",x.id,e);r(false)}})}
-function dbDel(id){return new Promise(r=>{mem=mem.filter(m=>m.id!==id);if(!db)return r();try{const q=tx("readwrite").delete(id);q.onsuccess=q.onerror=()=>r()}catch(e){r()}})}
+function dbDel(id){posters.delete(id);return new Promise(r=>{mem=mem.filter(m=>m.id!==id);if(!db)return r();try{tx("readwrite","p").delete(id);const q=tx("readwrite").delete(id);q.onsuccess=q.onerror=()=>r()}catch(e){r()}})}
+/* zapasowe obrazki filmów: jedna klatka JPG na film, zrobiona raz i trzymana w bazie.
+   Pulpit pokazuje ją w miniaturach, a na podglądzie i projektorze – dopóki film nie ruszy. */
+const posters=new Map();
+const pKey=it=>[it.blob.size,it.ver||"",it.type,it.blob.lastModified||""].join(":");
+const pOk=it=>{const p=posters.get(it.id);return p&&p.key===pKey(it)?p:null};
+function pLoad(){return new Promise(r=>{if(!db)return r();try{const q=tx("readonly","p").getAll();q.onsuccess=()=>{for(const p of q.result)posters.set(p.id,p);r()};q.onerror=()=>r()}catch(e){r()}})}
+function pPut(p){posters.set(p.id,p);if(!db)return;try{const q=tx("readwrite","p").put({id:p.id,key:p.key,blob:p.blob});q.onerror=e=>e.preventDefault()}catch(e){}}
+/* klatka z 0,5 s filmu, zmniejszona do 640 px; null, gdy film się nie da odczytać */
+function grab(it){return new Promise(r=>{
+ const v=document.createElement("video");let done=false;
+ const end=b=>{if(done)return;done=true;clearTimeout(to);v.removeAttribute("src");v.load();r(b)};
+ const to=setTimeout(()=>end(null),20000);
+ v.muted=true;v.preload="auto";v.onerror=()=>end(null);
+ v.onloadeddata=()=>{v.currentTime=Math.min(.5,(v.duration||1)/2)};
+ v.onseeked=()=>{try{const w=Math.min(640,v.videoWidth),h=Math.round(w*v.videoHeight/v.videoWidth),c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(v,0,0,w,h);c.toBlob(b=>end(b),"image/jpeg",.8)}catch(e){end(null)}};
+ v.src=url(it)})}
 
 const urls=new Map();
 const url=it=>{if(!urls.has(it.id))urls.set(it.id,URL.createObjectURL(it.blob));return urls.get(it.id)};
@@ -241,13 +257,17 @@ function bounce(v){
    requestAnimationFrame(step)};
   requestAnimationFrame(step)});
 }
-const media=(it,live)=>!it?"":kind(it)==="video"?`<video src="${url(it)}${live?"":"#t=0.5"}" muted ${live?"autoplay":""} loop playsinline preload="metadata"></video>`:`<img src="${url(it)}" alt="">`;
+const pUrl=it=>{const p=pOk(it);return p?(p.u||(p.u=URL.createObjectURL(p.blob))):""};
+/* miniatura filmu = sam obrazek; podgląd na żywo = film z obrazkiem pod spodem (poster), aż ruszy */
+const media=(it,live)=>{if(!it)return"";if(kind(it)!=="video")return`<img src="${url(it)}" alt="">`;const pu=pUrl(it);
+ if(!live&&pu)return`<img src="${pu}" alt="">`;
+ return`<video src="${url(it)}${live?"":"#t=0.5"}"${pu?` poster="${pu}"`:""} muted ${live?"autoplay":""} loop playsinline preload="${live?"auto":"metadata"}"></video>`};
 
 /* ---------- EKRAN PROJEKTORA ---------- */
 if(isProj){
  document.title="Ekran – Nowonarodzony";
  $("#root").innerHTML=`<div class="proj"><div class="lay" id="L0"></div><div class="lay" id="L1"></div><div class="pnap" id="pnap"><span></span></div><div class="wait" id="wait">Ekran projektora gotowy.<br>Kliknij, aby włączyć pełny ekran. Sterowanie z pulpitu.</div></div>`;
- let cur=0,black=false,lastId=null;
+ let cur=0,black=false,lastId=null,last=null;
  const wait=$("#wait");
  wait.addEventListener("click",()=>{try{document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}});
  document.addEventListener("dblclick",()=>{try{document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}});
@@ -255,18 +275,22 @@ if(isProj){
   wait.style.display="none";
   if(m.name)document.title="Ekran: "+m.name;
   if(m.id===lastId&&!black&&!m.force)return;
-  lastId=m.id;
+  /* ten sam plik (zmiana pętli lub dźwięku, ponowne połączenie pulpitu) – bez wczytywania filmu od nowa */
+  const cv=document.querySelector("#L"+cur+" video");
+  if(cv&&m.id===lastId&&!black&&last&&last.pk===m.pk&&!!last.bounce===!!m.bounce){cv.loop=m.loop&&!m.bounce;cv.muted=!m.sound;if(m.sound&&cv.paused&&!cv._rev)cv.play().catch(()=>{});last=m;return}
+  lastId=m.id;last=m;
   const nx=document.getElementById("L"+(1-cur)),old=document.getElementById("L"+cur);
   document.documentElement.style.setProperty("--fade",(m.fade||0)+"s");
-  const u=URL.createObjectURL(m.blob);
-  nx.innerHTML=m.type.startsWith("video")?`<video src="${u}" autoplay playsinline ${m.loop?"loop":""} ${m.sound?"":"muted"}></video>`:`<img src="${u}" alt="">`;
+  const u=URL.createObjectURL(m.blob),pu=m.poster?URL.createObjectURL(m.poster):"";
+  // poster = zapasowy obrazek: widać go od razu, film zastępuje go, gdy ruszy
+  nx.innerHTML=m.type.startsWith("video")?`<video src="${u}"${pu?` poster="${pu}"`:""} autoplay playsinline preload="auto" ${m.loop?"loop":""} ${m.sound?"":"muted"}></video>`:`<img src="${u}" alt="">`;
   const v=nx.querySelector("video");if(v){if(m.bounce)bounce(v);if(black){v.dataset.hold=1}else v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}
   nx.classList.toggle("show",!black);old.classList.remove("show");
-  const tok=old.dataset.tok=String(Math.random());setTimeout(()=>{if(old.dataset.tok!==tok||old.classList.contains("show"))return;const ov=old.querySelector("video,img");if(ov){if(ov.src)URL.revokeObjectURL(ov.src);old.innerHTML=""}},(m.fade||0)*1000+120);nx.dataset.tok="";
+  const tok=old.dataset.tok=String(Math.random());setTimeout(()=>{if(old.dataset.tok!==tok||old.classList.contains("show"))return;const ov=old.querySelector("video,img");if(ov){if(ov.src)URL.revokeObjectURL(ov.src);if(ov.poster)URL.revokeObjectURL(ov.poster);old.innerHTML=""}},(m.fade||0)*1000+120);nx.dataset.tok="";
   cur=1-cur;
  }
  function setBlack(b,f){black=b;document.documentElement.style.setProperty("--fade",(f||0)+"s");const l=document.getElementById("L"+cur);l.classList.toggle("show",!b);const v=l.querySelector("video");if(v){if(b){v.dataset.hold=1;v.pause()}else{delete v.dataset.hold;if(!v._rev)v.play().catch(()=>{})}}}
- if(bc)bc.onmessage=e=>{const m=e.data;if(m.t==="show")show(m);else if(m.t==="black")setBlack(m.on,m.fade);else if(m.t==="nap"){const n=$("#pnap"),t=n.firstChild;if(m.s){t.textContent=m.s;wait.style.display="none"}t.style.left=(m.x??50)+"%";t.style.top=(m.y??50)+"%";n.classList.toggle("show",!!m.s)}else if(m.t==="clear"){lastId=null;document.querySelectorAll(".lay").forEach(l=>{l.classList.remove("show");l.innerHTML=""});wait.style.display=""}else if(m.t==="ping")send({t:"pong",focus:document.hasFocus()})};
+ if(bc)bc.onmessage=e=>{const m=e.data;if(m.t==="show")show(m);else if(m.t==="black")setBlack(m.on,m.fade);else if(m.t==="nap"){const n=$("#pnap"),t=n.firstChild;if(m.s){t.textContent=m.s;wait.style.display="none"}t.style.left=(m.x??50)+"%";t.style.top=(m.y??50)+"%";n.classList.toggle("show",!!m.s)}else if(m.t==="clear"){lastId=last=null;document.querySelectorAll(".lay").forEach(l=>{l.classList.remove("show");l.innerHTML=""});wait.style.display=""}else if(m.t==="ping")send({t:"pong",focus:document.hasFocus()})};
  send({t:"hello"});
  setInterval(()=>send({t:"pong",focus:document.hasFocus()}),1000);
  const FW=["ArrowRight","ArrowLeft","ArrowUp","ArrowDown","PageDown","PageUp"," ","b","B","t","T","Enter","."];
@@ -482,7 +506,7 @@ else{
    <button data-a="anc" class="${it.line!=null?"has":""}" title="${it.line!=null?esc("Miejsce w tekście: "+(LINES[sIdx(it.scene)][it.line]||"").slice(0,80)):"Przypnij do zaznaczonej linii scenariusza"}">tekst</button>
    <button data-a="rep" title="Zastąp plik tej planszy innym">⟳ Podmień</button><button data-a="del" title="Usuń planszę">✕ Usuń</button></div>`;
  }
- let lastAir=null;
+ let lastAir=null,lastMon=null,lastSct=null,lastPmon=null;
  function renderMon(){
   const L=byId(liveId),N=byId(sbId);
   const pos=it=>{const l=of(it.scene);return `Scena ${it.scene} · ${SC[sIdx(it.scene)].t}`};
@@ -491,27 +515,45 @@ else{
    <div class="now"><b>${L?esc(L.name):"–"}</b><span>${L?esc(pos(L))+(black?" · ekran wygaszony (B przywraca)":""):"Naciśnij GO, aby wysłać pierwszą planszę"}</span></div>
    <div class="nx"><div class="nth">${N?media(N,false):""}</div><small>NASTĘPNA (GO)</small><b>${N?esc(N.name):"koniec listy"}</b>${N?`<span style="font-size:12px;color:var(--mute)">${esc(pos(N))}</span>`:""}</div>`;
   if(lastAir!==liveId){oa.classList.remove("chg");void oa.offsetWidth;oa.classList.add("chg");lastAir=liveId}
-  $("#lmon").innerHTML=L?media(L,true):"czarny ekran";
-  if(L&&L.bounce){const v=$("#lmon video");if(v)bounce(v)}
   const TT=title&&byId(TITLE);
-  if(TT){const lb=oa.querySelector(".lab");lb.textContent=black?"WYGASZONY":"PLANSZA TYTUŁOWA";lb.classList.toggle("off",black);oa.querySelector(".now").innerHTML=`<b>${esc(TT.name)}</b><span>Naciśnij „Plansza tytułowa” (T), aby wrócić${L?" do: "+esc(L.name):""}. GO wysyła następną planszę.</span>`;$("#lmon").innerHTML=media(TT,true)}
-  if(black)$("#lmon").insertAdjacentHTML("beforeend",`<div class="blk">WYGASZONY</div>`);
+  if(TT){const lb=oa.querySelector(".lab");lb.textContent=black?"WYGASZONY":"PLANSZA TYTUŁOWA";lb.classList.toggle("off",black);oa.querySelector(".now").innerHTML=`<b>${esc(TT.name)}</b><span>Naciśnij „Plansza tytułowa” (T), aby wrócić${L?" do: "+esc(L.name):""}. GO wysyła następną planszę.</span>`}
+  // podgląd „Na ekranie” budowany od nowa tylko, gdy zmienia się plansza – grający film nie startuje od zera przy każdym kliknięciu
+  const M=TT||L,mk=M?[M.id,pKey(M),!!pOk(M),!!M.bounce,black].join("|"):"–"+black;
+  if(lastMon!==mk){lastMon=mk;
+   $("#lmon").innerHTML=M?media(M,true):"czarny ekran";
+   if(!TT&&L&&L.bounce){const v=$("#lmon video");if(v)bounce(v)}
+   if(black)$("#lmon").insertAdjacentHTML("beforeend",`<div class="blk">WYGASZONY</div>`)}
   $("#lname").textContent=TT?TT.name:L?`${L.scene} · ${L.name}`:"";
   $("#blk").classList.toggle("on",black);$("#tit").classList.toggle("on",!!TT);
  }
  function renderAway(){
   const L=byId(liveId),li=L?sIdx(L.scene):-1,away=li>=0&&li!==view;
   document.body.classList.toggle("away",away);
-  const P=li===view?L:of(SC[view].id)[0];$("#scT").innerHTML=P?media(P,false):"";
-  if(away){$("#pname").textContent=`PODGLĄD · scena ${SC[view].id} · ${P?P.name:SC[view].t}`;$("#pmon").innerHTML=P?media(P,true):"Ta scena nie ma planszy";if(P&&P.bounce){const v=$("#pmon video");if(v)bounce(v)}}
-  else if($("#pmon").innerHTML)$("#pmon").innerHTML="";
+  const P=li===view?L:of(SC[view].id)[0],pk=P?[P.id,pKey(P),!!pOk(P),!!P.bounce].join("|"):"";
+  if(lastSct!==pk){lastSct=pk;$("#scT").innerHTML=P?media(P,false):""}
+  if(away){$("#pname").textContent=`PODGLĄD · scena ${SC[view].id} · ${P?P.name:SC[view].t}`;if(lastPmon!==pk){lastPmon=pk;$("#pmon").innerHTML=P?media(P,true):"Ta scena nie ma planszy";if(P&&P.bounce){const v=$("#pmon video");if(v)bounce(v)}}}
+  else if(lastPmon!==null){lastPmon=null;$("#pmon").innerHTML=""}
   $("#away").innerHTML=away?`<span>Przeglądasz scenę <b>${esc(SC[view].id)}</b> · na ekranie jest scena <b>${esc(L.scene)}</b></span><button id="awayB">Wróć do sceny z ekranu</button>`:"";
  }
- const all=()=>{renderList();renderTiles();renderMon();renderAway()};
+ const all=()=>{renderList();renderTiles();renderMon();renderAway();if(items.length)makePosters()};
+ /* zapasowe obrazki robione po kolei w tle (najpierw najbliższe sceny), żeby nie obciążać słabego komputera naraz */
+ let pBusy=false;const noPoster=new Set();
+ async function makePosters(){
+  if(pBusy)return;pBusy=true;
+  try{for(;;){
+   if(syncing){await new Promise(r=>setTimeout(r,3000));continue}
+   const o=ordered(),from=Math.max(0,o.findIndex(x=>x.id===liveId)),it=o.slice(from).concat(o.slice(0,from)).find(x=>kind(x)==="video"&&!pOk(x)&&!noPoster.has(pKey(x)));
+   if(!it)break;
+   await new Promise(r=>(window.requestIdleCallback||setTimeout)(r,{timeout:2000}));
+   const b=await grab(it);
+   if(b)pPut({id:it.id,key:pKey(it),blob:b});else noPoster.add(pKey(it));
+   all();
+  }}finally{pBusy=false}
+ }
 
  function nextAfter(id){const o=ordered(),i=o.findIndex(x=>x.id===id);return i<0?o[0]?.id||null:o[i+1]?.id||null}
  function prevBefore(id){const o=ordered(),i=o.findIndex(x=>x.id===id);return i>0?o[i-1].id:null}
- function msg(it,x){return Object.assign({t:"show",id:it.id,name:it.name,blob:it.blob,type:it.type,loop:it.loop!==false,sound:!!it.sound,bounce:!!it.bounce,fade},x||{})}
+ function msg(it,x){const p=kind(it)==="video"&&pOk(it);return Object.assign({t:"show",id:it.id,name:it.name,blob:it.blob,type:it.type,pk:pKey(it),poster:p?p.blob:null,loop:it.loop!==false,sound:!!it.sound,bounce:!!it.bounce,fade},x||{})}
  function goLive(id){
   const it=byId(id);if(!it)return;
   liveId=id;black=false;title=false;
@@ -593,10 +635,16 @@ else{
   sbId=nextAfter(liveId);all();
   if(!todo.length){if(restore)toast("Wszystkie plansze z serwera są już na miejscu.");return}
   syncing=true;let n=0,ok=0,onlyMem=0;const bad=[],mb=x=>Math.round(x/1048576);
+  /* ostrzeżenie o miejscu: gdy go brakuje, plansze zostają tylko w pamięci, a przy każdym starcie pobierają się od nowa */
+  const need=todo.reduce((a,p)=>a+(p.size||0),0);let free=Infinity;
+  try{const e=await navigator.storage.estimate();if(e&&e.quota)free=e.quota-(e.usage||0)}catch(e){}
+  const lowDisk=need>free?`⚠ ZA MAŁO MIEJSCA NA DYSKU: plansze potrzebują ok. ${mb(need)} MB, a przeglądarka ma tylko ${mb(free)} MB. Zwolnij miejsce (Ustawienia › System › Pamięć) i odśwież stronę. `:"";
+  if(lowDisk)console.warn(lowDisk);
+  const warn=()=>lowDisk||(onlyMem?`⚠ ${onlyMem} plansz nie zmieściło się na dysku – zwolnij miejsce. `:"");
   try{
   for(const p of todo){
    /* postęp widoczny przez cały czas pobierania – duże filmy przy wolnym łączu idą po kilka minut */
-   const head=`Pobieranie plansz z serwera: ${++n} z ${todo.length} („${p.name}”)`;toast(head+"…",0);
+   const head=`${warn()}Pobieranie plansz z serwera: ${++n} z ${todo.length} („${p.name}”)`;toast(head+"…",0);
    let b,why="brak połączenia";
    try{
     const r=await fetch("media/"+encodeURIComponent(p.file),{cache:"no-store"});
@@ -615,9 +663,10 @@ else{
   }
   }finally{syncing=false}
   let m=ok===todo.length?`Pobrano ${ok} plansz z serwera.`:`Pobrano ${ok} z ${todo.length} plansz. Nie pobrały się: ${bad.join(", ")}. Spróbuj ponownie przyciskiem „Przywróć plansze z serwera” w pomocy (?) albo odśwież stronę.`;
-  if(onlyMem)m+=` Uwaga: ${onlyMem} plansz nie zapisało się w pamięci przeglądarki (za mało miejsca na dysku?) – działają tylko do zamknięcia okna.`;
+  if(onlyMem)m+=` ⚠ Uwaga: ${onlyMem} plansz nie zapisało się w pamięci przeglądarki – za mało miejsca na dysku${free<Infinity?` (wolne dla przeglądarki: ${mb(free)} MB, potrzeba ok. ${mb(need)} MB)`:""}. Działają tylko do zamknięcia okna i przy następnym uruchomieniu pobiorą się od nowa. Zwolnij miejsce (Ustawienia › System › Pamięć) i odśwież stronę.`;
+  else if(lowDisk)m=lowDisk+m;
   else if(ok===todo.length)m+=" Działają też bez internetu.";
-  toast(m,bad.length||onlyMem?0:8000);
+  toast(m,bad.length||onlyMem||lowDisk?0:8000);
  }
  let pendingDel=null;
  function confirmDel(it){if(pendingDel===it.id){pendingDel=null;return true}pendingDel=it.id;const b=document.querySelector(`.tile[data-id="${it.id}"] [data-a=del]`);if(b){b.textContent="Usunąć?";b.style.background="var(--live)"}setTimeout(()=>{if(pendingDel===it.id){pendingDel=null;renderTiles()}},2500);return false}
@@ -693,7 +742,7 @@ else{
  const tick=()=>{const d=new Date();$("#clock").textContent=d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit",second:"2-digit"});const ok=Date.now()-lastPong<5000;const st=$("#st");st.classList.toggle("ok",ok);st.lastElementChild.textContent=bc?(ok?"Ekran połączony":"Ekran niepodłączony"):"Brak łączności okien";const kf=document.hasFocus()||(ok&&projFocus);const ks=$("#kst");ks.classList.toggle("ok",kf);ks.lastElementChild.textContent=kf?"Klawisze działają":"Kliknij pulpit, aby sterować klawiszami"};
  setInterval(()=>{send({t:"ping"});tick()},1000);tick();
 
- (async()=>{await openDB();items=await dbAll();await renum();if(liveId&&!byId(liveId))liveId=null;sbId=nextAfter(liveId);renderScript();all();if(!items.length&&!/^https?:$/.test(location.protocol))$("#help").classList.add("open");syncSrv()})();
+ (async()=>{await openDB();items=await dbAll();await renum();if(liveId&&!byId(liveId))liveId=null;sbId=nextAfter(liveId);await pLoad();renderScript();all();if(!items.length&&!/^https?:$/.test(location.protocol))$("#help").classList.add("open");syncSrv()})();
 }
 }
 </script>

@@ -7,7 +7,8 @@
    "file": "intro.png",
    "ord": 1,
    "type": "image/png",
-   "v": "9bd28fa4f8"
+   "v": "9bd28fa4f8",
+   "size": 4572080
   },
   {
    "k": "0-poczatek",
@@ -18,7 +19,8 @@
    "type": "video/mp4",
    "sound": true,
    "loop": false,
-   "v": "8e466caa0d"
+   "v": "8e466caa0d",
+   "size": 3404305
   },
   {
    "k": "1b-swiatynia",
@@ -27,7 +29,8 @@
    "file": "1a-swiatynia.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "70eafc9f65"
+   "v": "70eafc9f65",
+   "size": 16053580
   },
   {
    "k": "2-zwiastowanie",
@@ -36,7 +39,8 @@
    "file": "2-zwiastowanie.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "4ea91b0129"
+   "v": "72d4cb6898",
+   "size": 33598001
   },
   {
    "k": "3-otwarty-dom",
@@ -45,7 +49,8 @@
    "file": "3-otwarty-dom.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "9797631e03"
+   "v": "9797631e03",
+   "size": 11491192
   },
   {
    "k": "4-elzbieta",
@@ -54,7 +59,8 @@
    "file": "4-elzbieta.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "75583e0cae"
+   "v": "75583e0cae",
+   "size": 39632969
   },
   {
    "k": "5-jozef",
@@ -63,7 +69,8 @@
    "file": "5-jozef.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "3755a5dc2d"
+   "v": "3755a5dc2d",
+   "size": 32299929
   },
   {
    "k": "6a-betlejem-1",
@@ -72,7 +79,8 @@
    "file": "6a-betlejem-1.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "521273b465"
+   "v": "521273b465",
+   "size": 24903357
   },
   {
    "k": "6b-betlejem-2",
@@ -81,7 +89,8 @@
    "file": "6b-betlejem-2.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "f253cb81cd"
+   "v": "f253cb81cd",
+   "size": 30109624
   },
   {
    "k": "6b2-betlejem-3",
@@ -90,7 +99,8 @@
    "file": "6c-betlejem-3.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "003c3ab0c2"
+   "v": "003c3ab0c2",
+   "size": 28135715
   },
   {
    "k": "6c-betlejem-2",
@@ -99,7 +109,8 @@
    "file": "6b-betlejem-2.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "f253cb81cd"
+   "v": "f253cb81cd",
+   "size": 30109624
   },
   {
    "k": "7-narodzenie",
@@ -108,7 +119,8 @@
    "file": "7-narodzenie.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "ed60264780"
+   "v": "ed60264780",
+   "size": 19408633
   },
   {
    "k": "7b-krzyz",
@@ -117,7 +129,8 @@
    "file": "7b-krzyz.png",
    "ord": 1,
    "type": "image/png",
-   "v": "5b136b2727"
+   "v": "5b136b2727",
+   "size": 870016
   },
   {
    "k": "8a-pasterze",
@@ -126,7 +139,8 @@
    "file": "8a-pasterze.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "08c0a73f60"
+   "v": "08c0a73f60",
+   "size": 23635527
   },
   {
    "k": "8b-gloria",
@@ -135,7 +149,8 @@
    "file": "8b-gloria.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "8901deb653"
+   "v": "8901deb653",
+   "size": 34482474
   },
   {
    "k": "9-1-krol-1",
@@ -144,7 +159,8 @@
    "file": "9-1-krol-1.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "523054f9a8"
+   "v": "523054f9a8",
+   "size": 27290696
   },
   {
    "k": "9-2-krol-2",
@@ -153,7 +169,8 @@
    "file": "9-2-krol-2.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "e77fd5c05a"
+   "v": "e77fd5c05a",
+   "size": 17882348
   },
   {
    "k": "9-3-krol-3",
@@ -162,7 +179,8 @@
    "file": "9-3-krol-3.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "1ee2e81852"
+   "v": "1ee2e81852",
+   "size": 24165539
   },
   {
    "k": "9-4-krolowie",
@@ -171,7 +189,8 @@
    "file": "9-4-krolowie.png",
    "ord": 1,
    "type": "image/png",
-   "v": "943e7e74a7"
+   "v": "943e7e74a7",
+   "size": 3857076
   },
   {
    "k": "10-ta-gwiazda",
@@ -180,7 +199,8 @@
    "file": "10-ta-gwiazda.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "0cfd17c5b0"
+   "v": "0cfd17c5b0",
+   "size": 24645400
   },
   {
    "k": "11-herod",
@@ -189,7 +209,8 @@
    "file": "11-herod.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "f4b2f06ab1"
+   "v": "f4b2f06ab1",
+   "size": 36735078
   },
   {
    "k": "11b-pasterze-u-zlobka",
@@ -198,7 +219,8 @@
    "file": "11b-pasterze-u-zlobka.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "5165738eb7"
+   "v": "5165738eb7",
+   "size": 25791708
   },
   {
    "k": "12-ofiarowanie",
@@ -207,7 +229,8 @@
    "file": "12-ofiarowanie.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "f30bd8e287"
+   "v": "f30bd8e287",
+   "size": 31660385
   },
   {
    "k": "13-przed-droga",
@@ -216,7 +239,8 @@
    "file": "13-przed-droga.png",
    "ord": 1,
    "type": "image/png",
-   "v": "3e79a38632"
+   "v": "3e79a38632",
+   "size": 2837654
   },
   {
    "k": "13-niebezpieczna-droga",
@@ -225,7 +249,8 @@
    "file": "13-niebezpieczna-droga.mp4",
    "ord": 1,
    "type": "video/mp4",
-   "v": "4624a190ea"
+   "v": "4624a190ea",
+   "size": 14280739
   },
   {
    "k": "15-krzyz",
@@ -234,7 +259,8 @@
    "file": "7b-krzyz.png",
    "ord": 1,
    "type": "image/png",
-   "v": "5b136b2727"
+   "v": "5b136b2727",
+   "size": 870016
   }
  ]
 }
